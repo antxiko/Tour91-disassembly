@@ -1,0 +1,6 @@
+02bc el color de las letras
+02be el fondo
+0520 si se ponen letreros
+06c4 cuanto se lee
+06c6 adonde va lo leido
+06c8 la parte que se busca

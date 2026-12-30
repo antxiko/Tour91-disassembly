@@ -1,0 +1,327 @@
+# Generado por tools/anota.py a partir de src/lector.mano. No se edita.
+L 0x0200 prepara_y_sigue Registros del VDP y pantalla limpia
+L 0x0216 limpia_la_pantalla Casillas, colores y puntos
+L 0x0244 enciende_la_pantalla Enciende la pantalla
+L 0x0249 registro_1 Registro 1
+L 0x024C escribe_un_registro A, el valor; C, cual
+L 0x025B apaga_la_pantalla Apaga la pantalla
+L 0x0262 pon_los_registros Los ocho del VDP
+L 0x0267 un_registro Un registro
+L 0x0271 numeros_seguidos Las casillas, en orden
+L 0x0280 un_numero Un numero
+L 0x0296 color_del_borde Color del borde
+L 0x029E llena_la_vram BC bytes con el valor de A, desde HL
+L 0x02AF un_byte_igual Un byte igual
+L 0x02C0 sube_la_pantalla_de_carga Puntos por tercios, como en el Spectrum, y colores
+L 0x02E5 sube_un_tercio Sube un tercio
+L 0x02F8 sube_una_casilla Sube una casilla
+L 0x0337 sube_los_colores Del Spectrum al MSX, con una tabla
+L 0x0379 siguiente_color Siguiente color
+L 0x04A7 lee_la_pantalla_de_carga Y se queda en la vuelta de las etapas
+L 0x04B3 menu_y_a_correr Lee el menu; luego, la etapa elegida o las cuatro seguidas
+L 0x04CB el_tour_entero Las cuatro, en orden
+L 0x04E7 lee_una_etapa_y_la_corre A, cual. Pone el letrero de que cara y que etapa se cargan
+L 0x0505 busca_en_la_cinta_y_entra Busca en la cinta y entra
+L 0x0510 un_letrero_de_carga A, cual; usa la rutina de textos de lo que haya en la memoria
+L 0x05B8 busca_una_parte A, su numero
+L 0x05BB mira_el_bloque_del_numero Un bloque de un byte: si no es el que toca, sigue con la cinta
+L 0x0604 lee_la_etapa_1 Tres bloques; si falla uno, vuelve a buscar
+L 0x0629 lee_la_etapa_2 Lee la etapa 2
+L 0x064E lee_la_etapa_3 Lee la etapa 3
+L 0x0673 lee_la_etapa_4 Lee la etapa 4
+L 0x0698 lee_la_pantalla Lee la pantalla
+L 0x06A5 lee_un_trozo A 0x8000, y de ahi a su sitio
+L 0x06C3 trozo_leido Trozo leido
+L 0x06C9 limpia_antes_de_leer Limpia antes de leer
+L 0x06F1 lee_un_bloque_con_borde Blanco mientras lee, negro al acabar
+L 0x0704 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX
+L 0x071A busca_el_tono Hace falta un tono piloto seguido
+L 0x0722 pausa_antes_del_tono Pausa antes del tono
+L 0x072E cuenta_ondas_del_tono Cuenta ondas del tono
+L 0x073D espera_la_marca_de_principio Espera la marca de principio
+L 0x0753 guarda_el_byte Guarda el byte
+L 0x075B comprueba_la_marca Comprueba la marca
+L 0x0765 siguiente_sitio Siguiente sitio
+L 0x0767 un_byte_menos Un byte menos
+L 0x076B empieza_un_byte Empieza un byte
+L 0x076D lee_un_byte Bit a bit, por lo que tarda cada onda
+L 0x0787 espera_dos_cambios Espera dos cambios
+L 0x078B espera_un_cambio Cuenta en B lo que tarda la cinta en cambiar, y pone rayas en el borde
+L 0x078D espera_corta Espera corta
+L 0x0791 mira_la_cinta Mira la cinta
+L 0x07AE acaba_de_leer Para el motor
+L 0x07CD empieza Pone una interrupcion minima en 0x0038
+L 0x07DB interrupcion_minima Lo que se copia a 0x0038
+D 0x020E 0x0216 registros_del_vdp Del 0 al 7
+D 0x028D 0x0296 trozo_sin_usar_028D Trozo sin usar 028D
+D 0x02BB 0x02C0 color_y_final Color y final
+D 0x03B5 0x0427 trozo_sin_usar_03B5 Trozo sin usar 03B5
+D 0x0427 0x04A7 colores_del_spectrum El byte de color del MSX
+D 0x0520 0x0521 si_hay_letreros Si hay letreros
+D 0x0521 0x05B8 letreros_de_carga Letreros de carga
+D 0x06C4 0x06C9 cuentas_de_la_lectura Cuentas de la lectura
+D 0x07BD 0x07CD resto_07BD Resto 07BD
+C 0x0200 sin interrupciones mientras: los ocho del VDP
+C 0x0201 los ocho del VDP
+C 0x0204 casillas, colores y puntos
+C 0x0207 A a cero, para color del borde
+C 0x0208 color del borde
+C 0x020b Y se queda en la vuelta de las etapas
+C 0x0216 apaga la pantalla
+C 0x0224 BC bytes con el valor de A, desde HL
+C 0x022d BC bytes con el valor de A, desde HL
+C 0x0236 A a cero, para BC bytes con el valor de A, desde HL
+C 0x0237 BC bytes con el valor de A, desde HL
+C 0x0240 A a cero, para las casillas, en orden
+C 0x0241 las casillas, en orden
+C 0x0250 al VDP
+C 0x0258 al VDP
+C 0x025a fin de escribe_un_registro
+C 0x0260 registro 1
+C 0x0268 A, el valor
+C 0x026d salta: un registro
+C 0x0270 fin de un_registro
+C 0x0276 al VDP
+C 0x027e al VDP
+C 0x0284 a la VRAM
+C 0x0287 BC, una vuelta menos
+C 0x0288 queda algo en BC?
+C 0x0289 cero si los dos bytes de BC lo son
+C 0x028a no: un numero
+C 0x028c fin de un_numero
+C 0x029c A, el valor
+C 0x02a0 sin interrupciones mientras: al VDP
+C 0x02a4 al VDP
+C 0x02ac al VDP
+C 0x02ae vuelven las interrupciones, y con ellas la musica
+C 0x02b3 a la VRAM
+C 0x02b5 BC, una vuelta menos
+C 0x02b6 queda algo en BC?
+C 0x02b7 cero si los dos bytes de BC lo son
+C 0x02b8 no: un byte igual
+C 0x02ba fin de un_byte_igual
+C 0x02c6 sube un tercio
+C 0x02cf sube un tercio
+C 0x02d8 sube un tercio
+C 0x02e1 del Spectrum al MSX, con una tabla
+C 0x02e4 fin de sube_la_pantalla_de_carga
+C 0x02e9 al VDP
+C 0x02f1 al VDP
+C 0x02f3 0 vueltas
+C 0x02f8 guarda BC: hace falta para otra cosa (a la VRAM)
+C 0x02f9 lee el byte que toca
+C 0x02fd a la VRAM
+C 0x0300 lee el byte que toca
+C 0x0304 a la VRAM
+C 0x0307 lee el byte que toca
+C 0x030b a la VRAM
+C 0x030e lee el byte que toca
+C 0x0312 a la VRAM
+C 0x0315 lee el byte que toca
+C 0x0319 a la VRAM
+C 0x031c lee el byte que toca
+C 0x0320 a la VRAM
+C 0x0323 lee el byte que toca
+C 0x0327 a la VRAM
+C 0x032a lee el byte que toca
+C 0x032e a la VRAM
+C 0x0330 quita el acarreo antes de restar
+C 0x0333 BC otra vez, como en 0x02F8
+C 0x0334 repite desde 0x02F8, 256 vueltas
+C 0x0336 fin de sube_una_casilla
+C 0x033b al VDP
+C 0x0343 al VDP
+C 0x0345 lee el byte que toca
+C 0x0348 el byte de color del MSX
+C 0x034c lo escribe dentro de la instruccion de 0x034F
+C 0x0355 a la VRAM
+C 0x035a a la VRAM
+C 0x035f a la VRAM
+C 0x0364 a la VRAM
+C 0x0369 a la VRAM
+C 0x036e a la VRAM
+C 0x0373 a la VRAM
+C 0x0375 HL al byte siguiente, que es el que toca
+C 0x0379 lee el byte que toca
+C 0x037c el byte de color del MSX
+C 0x0380 lo escribe dentro de la instruccion de 0x0383
+C 0x0389 a la VRAM
+C 0x038e a la VRAM
+C 0x0393 a la VRAM
+C 0x0398 a la VRAM
+C 0x039d a la VRAM
+C 0x03a2 a la VRAM
+C 0x03a7 a la VRAM
+C 0x03ac a la VRAM
+C 0x03ae HL al byte siguiente, para la proxima
+C 0x03af BC, una vuelta menos
+C 0x03b0 queda algo en BC?
+C 0x03b1 cero si los dos bytes de BC lo son
+C 0x03b2 no: siguiente color
+C 0x03b4 fin de siguiente_color
+C 0x04a9 A, su numero
+C 0x04ac puntos por tercios, como en el Spectrum, y colores
+C 0x04af A a cero, para si hay letreros
+C 0x04b0 si hay letreros
+C 0x04b5 A, cual
+C 0x04bb mira si A es cero
+C 0x04bc si: las cuatro, en orden
+C 0x04c0 si hay letreros
+C 0x04c6 A, cual
+C 0x04c9 lee el menu
+C 0x04cd si hay letreros
+C 0x04d2 A, cual
+C 0x04d7 A, cual
+C 0x04dc A, cual
+C 0x04e1 A, cual
+C 0x04e4 lee el menu
+C 0x04ea si hay letreros
+C 0x04ed es cero? (si hay letreros)
+C 0x04ee si: busca en la cinta y entra
+C 0x04f0 A a cero, para limpia antes de leer
+C 0x04f1 limpia antes de leer
+C 0x04f7 guarda A y banderas mientras llama a un_letrero_de_carga
+C 0x04f8 letreros de carga
+C 0x04fb A, cual
+C 0x04fe A y banderas otra vez: A, cual
+C 0x0502 A, cual
+C 0x0508 A, su numero
+C 0x050e sin interrupciones: va a usar la pila o el VDP
+C 0x050f fin de busca_en_la_cinta_y_entra
+C 0x0510 dos direcciones por letrero: que cara y que etapa
+C 0x0511 dos direcciones por letrero: que cara y que etapa
+C 0x0516 E, byte bajo de la direccion leida
+C 0x0517 HL al byte siguiente, que es el que toca
+C 0x0518 D, byte alto de la direccion leida
+C 0x0519 DE pasa a IX
+C 0x051a y ya esta en IX
+C 0x051f fin de un_letrero_de_carga
+C 0x05c2 blanco mientras lee, negro al acabar
+C 0x05cd no: un bloque de un byte
+C 0x05d4 si: lee la pantalla
+C 0x05d9 si: lee la etapa 4
+C 0x05de si: lee la etapa 3
+C 0x05e3 si: lee la etapa 2
+C 0x05e8 si: tres bloques
+C 0x05f1 A 0x8000, y de ahi a su sitio
+C 0x05f4 no: un bloque de un byte
+C 0x05fd A 0x8000, y de ahi a su sitio
+C 0x0600 no: un bloque de un byte
+C 0x0603 fin de mira_el_bloque_del_numero
+C 0x060a A 0x8000, y de ahi a su sitio
+C 0x060d no: un bloque de un byte
+C 0x0616 A 0x8000, y de ahi a su sitio
+C 0x0619 no: un bloque de un byte
+C 0x0622 A 0x8000, y de ahi a su sitio
+C 0x0625 no: un bloque de un byte
+C 0x0628 fin de lee_la_etapa_1
+C 0x062f A 0x8000, y de ahi a su sitio
+C 0x0632 no: un bloque de un byte
+C 0x063b A 0x8000, y de ahi a su sitio
+C 0x063e no: un bloque de un byte
+C 0x0647 A 0x8000, y de ahi a su sitio
+C 0x064a no: un bloque de un byte
+C 0x064d fin de lee_la_etapa_2
+C 0x0654 A 0x8000, y de ahi a su sitio
+C 0x0657 no: un bloque de un byte
+C 0x0660 A 0x8000, y de ahi a su sitio
+C 0x0663 no: un bloque de un byte
+C 0x066c A 0x8000, y de ahi a su sitio
+C 0x066f no: un bloque de un byte
+C 0x0672 fin de lee_la_etapa_3
+C 0x0679 A 0x8000, y de ahi a su sitio
+C 0x067c no: un bloque de un byte
+C 0x0685 A 0x8000, y de ahi a su sitio
+C 0x0688 no: un bloque de un byte
+C 0x0691 A 0x8000, y de ahi a su sitio
+C 0x0694 no: un bloque de un byte
+C 0x0697 fin de lee_la_etapa_4
+C 0x069e A 0x8000, y de ahi a su sitio
+C 0x06a1 no: un bloque de un byte
+C 0x06a4 fin de lee_la_pantalla
+C 0x06a5 cuentas de la lectura
+C 0x06b1 blanco mientras lee, negro al acabar
+C 0x06b4 no: trozo leido
+C 0x06bd cuentas de la lectura
+C 0x06c1 copia BC bytes de HL a DE
+C 0x06c3 con acarreo, bien leido
+C 0x06c9 apaga la pantalla
+C 0x06d7 BC bytes con el valor de A, desde HL
+C 0x06de 24 vueltas
+C 0x06e0 BC bytes con el valor de A, desde HL
+C 0x06e9 A a cero, para BC bytes con el valor de A, desde HL
+C 0x06ea BC bytes con el valor de A, desde HL
+C 0x06ed enciende la pantalla
+C 0x06f0 fin de limpia_antes_de_leer
+C 0x06f3 color del borde
+C 0x06f8 acarreo: lee_un_bloque_con_borde dice que no
+C 0x06f9 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x06fc guarda A y banderas mientras llama a color_del_borde
+C 0x06ff color del borde
+C 0x0702 A y banderas otra vez, como en 0x06FC
+C 0x0703 fin de lee_un_bloque_con_borde
+C 0x0704 la rutina: para el motor
+C 0x0707 guarda HL: se saca mas adelante, en otra parte
+C 0x0708 guarda A y banderas: hace falta para otra cosa (el motor del casete)
+C 0x070b el motor del casete
+C 0x070f elige el registro del PSG
+C 0x0711 A y banderas otra vez, como en 0x0708
+C 0x0713 guarda A en el otro juego
+C 0x0715 sin interrupciones mientras: cuenta en B lo que tarda la cinta en cambiar
+C 0x071a cuenta en B lo que tarda la cinta en cambiar, y pone rayas en el borde
+C 0x071d no: hace falta un tono piloto seguido
+C 0x0722 repite desde 0x0722, B vueltas
+C 0x0725 queda algo en HL?
+C 0x0726 cero si los dos bytes de HL lo son
+C 0x0727 no: pausa antes del tono
+C 0x0729 espera dos cambios
+C 0x072c no: hace falta un tono piloto seguido
+C 0x0730 espera dos cambios
+C 0x0733 no: hace falta un tono piloto seguido
+C 0x0738 no: hace falta un tono piloto seguido
+C 0x073b no: cuenta ondas del tono
+C 0x073f cuenta en B lo que tarda la cinta en cambiar, y pone rayas en el borde
+C 0x0742 no: hace falta un tono piloto seguido
+C 0x0747 no: espera la marca de principio
+C 0x0749 cuenta en B lo que tarda la cinta en cambiar, y pone rayas en el borde
+C 0x074c sale de espera_la_marca_de_principio si espera_un_cambio vuelve con NC
+C 0x0751 empieza un byte
+C 0x0753 guarda A en el otro juego
+C 0x0754 no: comprueba la marca
+C 0x0759 siguiente sitio
+C 0x075e sale de comprueba_la_marca si no es cero
+C 0x0762 DE al byte siguiente, para la proxima
+C 0x0763 un byte menos
+C 0x0765 IX al byte siguiente
+C 0x0768 guarda A en el otro juego: espera dos cambios
+C 0x076d espera dos cambios
+C 0x0770 sale de lee_un_byte si espera_dos_cambios vuelve con NC
+C 0x0778 no: bit a bit, por lo que tarda cada onda
+C 0x077e DE es cero?
+C 0x077f cero si los dos bytes de DE lo son
+C 0x0780 no: guarda el byte
+C 0x0785 sale de lee_un_byte si es menor
+C 0x0786 fin de lee_un_byte
+C 0x0787 cuenta en B lo que tarda la cinta en cambiar, y pone rayas en el borde
+C 0x078a sale de espera_dos_cambios si espera_un_cambio vuelve con NC
+C 0x078e no: espera corta
+C 0x0790 mira si A es cero
+C 0x0793 sale de mira_la_cinta si es cero
+C 0x0796 lee del PSG
+C 0x079c si: mira la cinta
+C 0x07a6 al VDP
+C 0x07aa al VDP
+C 0x07ac acarreo: mira_la_cinta dice que no
+C 0x07ad sale con acarreo de mira_la_cinta
+C 0x07b2 el motor del casete
+C 0x07b6 al VDP
+C 0x07ba al VDP
+C 0x07bc fin de acaba_de_leer
+C 0x07cd la rutina: lo que se copia a 0x0038
+C 0x07d6 copia lo que se copia
+C 0x07d8 registros del VDP y pantalla limpia
+C 0x07db guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0x07dc al VDP
+C 0x07de A y banderas otra vez, como en 0x07DB
+C 0x07df vuelven las interrupciones, y con ellas la musica
+C 0x07e0 fin de interrupcion_minima

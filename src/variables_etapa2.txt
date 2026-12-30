@@ -1,0 +1,112 @@
+0000 la general, en vivo
+001c los tiempos de llegada
+03d1 la general, en vivo
+1000 si se juega con joystick
+1001 que se corre
+1002 las teclas elegidas
+100c la tecla de la pausa
+1021 los nombres
+1061 tu nombre
+1069 los puestos en el llano
+1249 el registro 1
+124a el color del borde
+182b la columna del borde de arriba
+182c la columna del recuadro
+182d la columna del borde de abajo
+182e la columna del recuadro
+18e8 el color del recuadro
+18e9 el dibujo del recuadro
+18ea el tamanio del recuadro
+18eb lo que queda por abrir
+18ed el alto en puntos
+18ee el sitio del recuadro
+18ef la fila del recuadro
+18f8 la casilla guardada
+1900 el color guardado
+1bde si has chocado
+1c85 las centesimas en letras
+1c86 si corren los relojes
+1c87 el reloj del mejor
+1c91 tu reloj
+1caa la semilla del azar
+1d4d la pila del lector
+1f20 hacia donde giras
+1f21 el rumbo de antes
+1f22 la pedalada
+1f23 el rumbo
+1f24 un dato que nadie lee
+1f27 los mandos
+2028 si cada ficha esta elegida
+2162 por donde te has salido
+2163 el rebote
+2164 si se ha frenado ya
+2805 el parpadeo de los puntos
+2814 la primera casilla que se mira
+2863 lo que se espera en la meta
+28a8 si se ha quitado la musica
+28a9 si se ha callado la musica
+28aa la fila del mapa
+2b96 la fraccion del sitio
+2b97 lo que falta para la meta
+2b98 lo que falta, byte alto
+2b99 la fraccion de la linea
+2b9a la fila de la vista
+2b9b la linea, byte alto
+2b9c el rincon de la vista
+2bda si la vista esta lista
+2ce9 cuantas casillas se suben
+2dad las filas de la figura
+2dae lo que se salta de la figura
+2db0 lo que se salta por abajo
+2db2 cuantas figuras hay apuntadas
+3073 la linea que se rellena
+3253 el puesto que se escribe
+3254 un dato que nadie lee
+3255 si ya se ha puesto tu nombre
+3256 si has quedado fuera
+344d los tiempos de la general
+345d tu general de antes
+34f2 la lista del parcial
+372d lo que se espera
+3a20 si la musica estaba quitada
+3aaf si se esta en el limite
+3ab0 cuantos sitios hay guardados
+3ab1 cada cuanto se guarda
+3ab2 la ultima columna buena
+3ab4 la ultima linea buena
+3ab6 el ultimo sitio guardado
+3b02 tu puesto de antes
+3b03 tu puesto
+3b4c la lista del final
+3bf7 las pasadas de ordenar
+3bf8 las parejas miradas
+3bfb cuantos hay que ordenar
+3c62 lo que le queda al mensaje
+3c63 si el mensaje ya esta puesto
+3c64 lo que manda el mensaje
+3c65 el mensaje
+3df4 si hay un favorito cerca
+3df5 quien es
+3df6 su nombre
+3fa1 donde se apunta el tiempo
+3fa3 tu tiempo de llegada
+3fab los tiempos de llegada
+40cb el primer rival de la pista
+40cd la linea del primer rival
+7ea2 que voz es
+7ea3 el tempo
+7ea4 la copia de los registros del PSG
+7eaa el periodo del ruido
+7eab la mezcla de los canales
+7eac la copia de los volumenes
+7eaf las fichas de las voces
+7f39 las cuentas del ruido
+7f43 que envolventes se repiten
+7f44 el ruido de base
+7f45 lo que suma su envolvente
+7f46 que voz lleva el ruido
+7f47 donde vuelve cada frase
+7f4d el transporte de cada voz
+9ebc si cada ficha esta elegida
+a300 los puntos de la vista
+bb00 la tabla de bytes del reves

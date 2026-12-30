@@ -1,0 +1,369 @@
+# Tour 91, menu: lo escrito a mano y lo que hereda de los otros listados (work/notas.txt, work/zonas.txt y work/gen.py)
+L 0x1200 entrada Lo que llama el lector
+L 0x1206 linea_de_debajo HL, en la VRAM con las casillas por columnas
+L 0x1214 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x122D pega_un_dibujo Puntos y colores
+L 0x1248 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x124A una_casilla_del_dibujo Una casilla del dibujo
+L 0x1270 dibujo_de_un_color B y C, en casillas; D y E, el tamano
+L 0x127B una_linea_del_dibujo Una linea del dibujo
+L 0x127F un_byte_del_dibujo Un byte del dibujo
+L 0x12C8 mira_el_mando Un bit por direccion: derecha, izquierda, abajo, arriba, fuego y pausa
+L 0x12D1 mira_el_teclado Las cinco teclas elegidas
+L 0x12D9 mira_las_cinco B parejas de fila y bit
+L 0x12E4 tecla_sin_pulsar Tecla sin pulsar
+L 0x12E7 tecla_siguiente Tecla siguiente
+L 0x12ED lee_la_tecla_de_las_granadas Va aparte, y vale con teclado y con joystick
+L 0x12F8 guarda_los_mandos Guarda los mandos
+L 0x12FA mira_una_tecla IX, su fila y su bit
+L 0x1305 lee_el_joystick Lee el joystick
+L 0x1322 joystick_abajo Joystick abajo
+L 0x1327 joystick_izquierda Joystick izquierda
+L 0x132C joystick_derecha Joystick derecha
+L 0x1331 joystick_disparo Joystick disparo
+L 0x1336 junta_la_pausa Junta la pausa
+L 0x133F espera_que_suelten Todas
+L 0x1354 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x1356 mira_una_fila_de_teclas Mira una fila de teclas
+L 0x1369 una_letra Sus ocho puntos y su color
+L 0x137B letra_a_la_vram Letra a la vram
+L 0x139E escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x13A6 letra_siguiente Letra siguiente
+L 0x13C5 mira_si_acaba_el_texto Mira si acaba el texto
+L 0x13CC escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x13EA pantalla_en_negro Pantalla en negro
+L 0x1408 quita_los_sprites Para el VDP en el primero que toque
+L 0x1686 al_azar Con el registro R
+L 0x1716 lee_todo_el_teclado Las nueve filas, y los dos joysticks
+L 0x171C una_fila Una fila
+L 0x1736 un_joystick Un joystick
+L 0x1758 que_tecla_se_pulsa Su letra en A; si no hay ninguna, NZ
+L 0x1763 empieza_una_fila Empieza una fila
+L 0x1766 una_tecla Una tecla
+L 0x177F tecla_encontrada Tecla encontrada
+L 0x179E suma_a_hl HL + A
+L 0x1811 pinta_un_recuadro Se abre desde el centro; L, el color; B y C, el sitio; D y E, el tamano
+L 0x183C ensancha_el_recuadro Ensancha el recuadro
+L 0x184A una_columna_del_recuadro Una columna del recuadro
+L 0x1864 pinta_los_dos_bordes Pinta los dos bordes
+L 0x1876 sube_y_baja_el_borde Sube y baja el borde
+L 0x18E1 lee_una_casilla Lee una casilla
+L 0x18FA escribe_una_casilla Escribe una casilla
+L 0x1913 pausa_quitada Aqui iria una pausa: solo vuelve
+L 0x19B1 numero_en_letras A, en decenas y unidades
+L 0x19B3 quita_centenas Quita centenas
+L 0x19BC quita_decenas Quita decenas
+L 0x1A05 empieza Prepara la pantalla, la musica y el menu
+L 0x1A33 vuelve_a_repartir Adversarios nuevos, y el menu entero
+L 0x1A36 menu Treinta segundos, y luego los creditos
+L 0x1A3C mira_las_opciones Del 0 al 4
+L 0x1A66 creditos Creditos
+L 0x1A74 espera_en_los_creditos Espera en los creditos
+L 0x1A85 vuelve_de_los_creditos Vuelve de los creditos
+L 0x1A8C cambia_el_mando Teclado o joystick
+L 0x1A96 ensenia_el_mando Ensenia el mando
+L 0x1AB3 pausa_corta Pausa corta
+L 0x1ABA cambia_que_se_corre El Tour entero, o una de las cuatro etapas
+L 0x1AC4 ensenia_que_se_corre Ensenia que se corre
+L 0x1AE5 redefine_las_teclas Redefine las teclas
+L 0x1AFD pinta_los_creditos Pinta los creditos
+L 0x1B6B sale_del_menu Calla la musica y vuelve al lector
+L 0x1B85 pinta_todo_el_menu Pinta todo el menu
+L 0x1B8B reparte_los_adversarios_y_pinta Reparte los adversarios y pinta
+L 0x1B9E pinta_el_fondo_y_el_menu Pinta el fondo y el menu
+L 0x1BA1 recuadro_del_menu Recuadro del menu
+L 0x1BB4 textos_del_menu Textos del menu
+L 0x1BDC escribe_uno_de_la_lista HL, la lista; A, cual
+L 0x1D27 pinta_el_fondo El letrero de TOUR 91 y los cuatro dibujos de las etapas
+L 0x1D51 los_cuatro_dibujos Los cuatro dibujos
+L 0x1D8A colores_de_los_cuatro En color el elegido; los demas, en rojo
+L 0x1D9A color_del_primero Color del primero
+L 0x1DB1 color_del_segundo Color del segundo
+L 0x1DC8 color_del_tercero Color del tercero
+L 0x1DDF color_del_cuarto Color del cuarto
+L 0x1EE4 redefine_y_deja_el_teclado Redefine y deja el teclado
+L 0x1EED pide_las_seis_teclas Pide las seis teclas
+L 0x1FCA espera_medio_segundo Espera medio segundo
+L 0x1FCD un_cuadro_mas Un cuadro mas
+L 0x1FF8 empieza_a_apuntar Quita las marcas del teclado
+L 0x2003 una_marca_menos Una marca menos
+L 0x2009 pide_una_tecla La apunta con su fila y su bit; si ya se ha usado, pide otra
+L 0x200F vuelve_a_mirar Vuelve a mirar
+L 0x2012 mira_una_fila_mas Mira una fila mas
+L 0x2019 mira_un_bit Mira un bit
+L 0x2027 tecla_que_vale Tecla que vale
+L 0x202A pon_su_bit Pon su bit
+L 0x2040 mira_si_se_puede_usar Mira si se puede usar
+L 0x2047 tecla_buena Tecla buena
+L 0x209F prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x20B0 pon_los_registros Los ocho del VDP
+L 0x20B7 un_registro Un registro
+L 0x20CB borra_los_puntos Los 16 KB
+L 0x20D5 llena_los_colores Todos con el valor de B
+L 0x20DB llena_de_un_valor Llena de un valor
+L 0x20E0 un_byte_igual Un byte igual
+L 0x20E8 casillas_por_columnas La casilla de debajo es la siguiente: asi una columna se sube de corrido
+L 0x20F2 un_tercio_de_casillas Un tercio de casillas
+L 0x20F3 una_fila_de_casillas Una fila de casillas
+L 0x2101 enciende_la_pantalla Enciende la pantalla
+L 0x210C llena_la_vram BC bytes con el valor de A
+L 0x2111 un_byte_mas Un byte mas
+L 0x211C un_byte_a_vram A, en HL
+L 0x2126 copia_a_vram BC bytes de HL a DE
+L 0x212E otra_vez_el_mismo Otra vez el mismo
+L 0x2134 un_byte_de_la_vram El de HL
+L 0x213E copia_a_vram_2 BC bytes de HL a DE
+L 0x2144 copia_otro_byte Copia otro byte
+L 0x2150 copia_b_bytes Copia b bytes
+L 0x2156 copia_uno Copia uno
+L 0x2170 lee_b_bytes Lee b bytes
+L 0x2176 lee_uno Lee uno
+L 0x218F apunta_para_escribir HL, la direccion de la VRAM
+L 0x219D apunta_para_leer HL, la direccion de la VRAM
+L 0x21B5 color_del_msx El color del Spectrum que hay en A, traducido
+L 0x2280 elige_adversarios Tu nombre y las ocho fichas
+L 0x22B6 espera_c_o_seguir Con la C cambias tu nombre
+L 0x22F3 espera_que_suelte_el_fuego Espera que suelte el fuego
+L 0x22FA pantalla_de_las_fichas Pantalla de las fichas
+L 0x2300 pinta_las_fichas Pinta las fichas
+L 0x230A resalta_la_ficha Resalta la ficha
+L 0x230D mueve_por_las_fichas Mueve por las fichas
+L 0x232E ficha_de_antes Ficha de antes
+L 0x2346 elige_una_ficha Elige una ficha
+L 0x2353 espera_que_suelte Espera que suelte
+L 0x235D cuenta_los_elegidos Hasta ocho
+L 0x2378 reparte_los_que_faltan Con RETURN
+L 0x2380 otro_que_falta Otro que falta
+L 0x2381 busca_uno_sin_elegir Busca uno sin elegir
+L 0x23A2 empieza_otra_vez Empieza otra vez
+L 0x23A5 ficha_siguiente Ficha siguiente
+L 0x23BC borra_el_reparto Nadie tiene puesto en ninguna etapa
+L 0x23ED borra_ocho Borra ocho
+L 0x23F8 pinta_los_marcos_de_las_fichas En otro color la elegida y las ya usadas
+L 0x2400 un_marco Un marco
+L 0x2421 color_del_marco Color del marco
+L 0x246C fichas_ya_pintadas Fichas ya pintadas
+L 0x246E dibuja_las_ocho_fichas Dibuja las ocho fichas
+L 0x2474 dibuja_una_ficha Dibuja una ficha
+L 0x2AD9 ficha_de_un_corredor Nombre, edad y peso, y las opciones
+L 0x2B3D ensenia_la_ficha Ensenia la ficha
+L 0x2B44 opciones_de_la_ficha S, cambiar el nombre; I, el informe
+L 0x2B5D ficha_vista Ficha vista
+L 0x2B5E cambia_su_nombre Cambia su nombre
+L 0x2B6B escribe_el_nombre_de_un_corredor Escribe el nombre de un corredor
+L 0x2B77 teclea_un_nombre Siete letras
+L 0x2B98 espera_una_letra Espera una letra
+L 0x2B9A unos_cuadros_mas Unos cuadros mas
+L 0x2BA9 mira_que_letra_es Mira que letra es
+L 0x2BC3 pon_la_letra Pon la letra
+L 0x2BC6 fin_del_nombre Fin del nombre
+L 0x2BD9 rellena_con_espacios Rellena con espacios
+L 0x2BDC un_espacio Un espacio
+L 0x2BF5 borra_una_letra Borra una letra
+L 0x2C18 espera_que_suelte_el_borrar Espera que suelte el borrar
+L 0x2C22 pasa_a_la_siguiente Pasa a la siguiente
+L 0x2C39 ensenia_lo_escrito Ensenia lo escrito
+L 0x2C43 espera_que_suelte_la_letra Espera que suelte la letra
+L 0x2C50 nombre_acabado Nombre acabado
+L 0x2C5C espera_un_segundo Espera un segundo
+L 0x2C5F espera_que_no_haya_tecla Espera que no haya tecla
+L 0x2C72 copia_el_nombre_al_texto Copia el nombre al texto
+L 0x2C83 copia_el_nombre_a_la_ficha Copia el nombre a la ficha
+L 0x2C95 datos_de_un_corredor IX, su ficha; HL, su nombre
+L 0x2D44 informe Los cuatro puestos previstos y los puntos
+L 0x2E04 espera_el_fuego Espera el fuego
+L 0x2E0C datos_del_informe Datos del informe
+L 0x2E3A puestos_y_puntos Lo que se espera de el en cada etapa
+L 0x2E8E puesto_en_una_etapa Puesto en una etapa
+L 0x2ED8 busca_su_puesto Busca su puesto
+L 0x2EDB mira_un_puesto Mira un puesto
+L 0x2EE2 puesto_encontrado Puesto encontrado
+L 0x2FEE dale_puesto_en_las_cuatro_etapas Dale puesto en las cuatro etapas
+L 0x3007 dale_puesto_en_una Al azar entre los mejores que queden libres
+L 0x3016 entre_los_dos_primeros Cuatro de cada cinco veces
+L 0x3018 cuantos_libres_salta Cuantos libres salta
+L 0x301C busca_uno_libre Busca uno libre
+L 0x302D puesto_libre Puesto libre
+L 0x3037 reparte_a_todos Los ocho, al empezar
+L 0x303E otro_corredor Otro corredor
+L 0x304B pide_tu_nombre Pide tu nombre
+L 0x4A65 pide_musica Pide musica
+L 0x4A6C arranca_la_musica Arranca la musica
+L 0x4A83 calla_las_voces Calla las voces
+L 0x4A98 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x4AA8 borra_su_ficha Borra su ficha
+L 0x4AB7 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x4AC5 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x4AE4 lee_la_partitura Hasta dar con una nota
+L 0x4AF3 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x4B06 empieza_la_nota Empieza la nota
+L 0x4B1E deja_la_partitura Deja la partitura
+L 0x4B30 sigue_la_nota Un cuadro menos de esta nota
+L 0x4B45 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x4B52 cuenta_de_volumen Cuenta de volumen
+L 0x4B6E otra_parte_del_volumen Otra parte del volumen
+L 0x4B73 fin_del_volumen Fin del volumen
+L 0x4B7E empieza_el_tono Empieza el tono
+L 0x4B86 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x4B93 cuenta_de_tono Cuenta de tono
+L 0x4BBD el_tono_sube El tono sube
+L 0x4BD0 guarda_la_espera_del_tono Guarda la espera del tono
+L 0x4BD9 otra_parte_del_tono Otra parte del tono
+L 0x4BDE fin_del_tono Fin del tono
+L 0x4BE9 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x4C1B envolvente_del_ruido Mueve el periodo del ruido
+L 0x4C28 cuenta_del_ruido Cuenta del ruido
+L 0x4C44 otra_parte_del_ruido Otra parte del ruido
+L 0x4C49 fin_del_ruido Fin del ruido
+L 0x4C55 saca_el_ruido Saca el ruido
+L 0x4C65 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x4C69 una_parte_del_volumen Una parte del volumen
+L 0x4C7D arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x4C81 una_parte_del_tono Una parte del tono
+L 0x4C95 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x4C9D una_parte_del_ruido Una parte del ruido
+L 0x4CB1 orden_volumen El byte que sigue es el volumen
+L 0x4CBA orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x4CCF orden_mezcla Tono, ruido o los dos
+L 0x4CDA orden_fin Calla la voz
+L 0x4CE0 borra_la_voz Borra la voz
+L 0x4CFF orden_tempo Saca el tempo de una division
+L 0x4D19 orden_ruido Fija el periodo del ruido
+L 0x4D2D orden_silencio Espera sin tocar
+L 0x4D31 orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x4D40 orden_ligadura Suma varias duraciones
+L 0x4D54 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x4D6C un_byte_del_instrumento Un byte del instrumento
+L 0x4D9D orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x4DBF un_byte_del_ruido Un byte del ruido
+L 0x4DD7 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x4DDF corre_los_bits_de_la_voz Corre los bits de la voz
+L 0x4DEA junta_la_mezcla Junta la mezcla
+L 0x4DF4 orden_frase Salta a una frase y guarda por donde iba
+L 0x4E10 orden_fin_de_frase Vuelve a donde estaba
+L 0x4E21 orden_transporte Sube o baja las notas de esta voz
+L 0x4E2B transporte_de_esta_voz HL, donde se guarda
+L 0x4E36 multiplica HL = A por DE
+L 0x4E3E un_bit_del_producto Un bit del producto
+L 0x4E43 dobla_de Dobla de
+L 0x4E4B divide La cuenta del tempo
+L 0x4E52 un_bit_de_la_division Un bit de la division
+L 0x4E5C no_cabe No cabe
+L 0x4E65 palabra_de_una_tabla HL, y A el numero
+L 0x4E6C lee_la_palabra Lee la palabra
+L 0x4E72 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x4E79 un_registro_del_psg Un registro del psg
+L 0x5659 prepara_la_interrupcion Prepara la interrupcion
+L 0x566C interrupcion Toca la musica
+L 0x56A5 acaba_la_interrupcion Acaba la interrupcion
+L 0x56AE color_del_borde Color del borde
+L 0x56B5 musica_si_toca Musica si toca
+L 0x56BD segundo_punto_de_entrada Nadie lo llama
+L 0x56C5 calla_si_toca Calla si toca
+C 0x1276 de casillas a lineas
+C 0x1277 de casillas a lineas
+C 0x1278 de casillas a lineas
+C 0x13d2 de casillas a puntos
+C 0x13d3 de casillas a puntos
+C 0x13d4 de casillas a puntos
+C 0x13d9 de casillas a puntos
+C 0x13da de casillas a puntos
+C 0x13db de casillas a puntos
+C 0x1782 ocho teclas por fila
+C 0x1783 ocho teclas por fila
+C 0x1784 ocho teclas por fila
+C 0x1814 de casillas a puntos
+C 0x1815 de casillas a puntos
+C 0x1816 de casillas a puntos
+C 0x1913 aqui habia una pausa
+C 0x1bdc dos bytes por texto de la lista
+C 0x246c las ocho fichas estan pintadas
+C 0x2b5d otra tecla: deja la ficha
+C 0x2caf ocho letras por nombre
+C 0x2cb0 ocho letras por nombre
+C 0x2cb1 ocho letras por nombre
+C 0x4e66 dos bytes por palabra
+D 0x1000 0x1021 opciones El mando, que se corre y las seis teclas; las etapas las leen aqui
+D 0x1021 0x1069 nombres Los ocho corredores y el tuyo, de ocho letras
+D 0x1069 0x1075 puestos_en_el_llano Quien es el primero, el segundo...; lo mira cada etapa
+D 0x1075 0x107D puestos_en_la_contrarreloj Puestos en la contrarreloj
+D 0x107D 0x1089 puestos_en_la_subida Puestos en la subida
+D 0x1089 0x1200 puestos_en_la_final Puestos en la final
+D 0x1203 0x1206 entrada_de_los_textos_sin_usar Entrada de los textos sin usar
+D 0x1295 0x12C8 trozo_sin_usar_1295 Un trozo de programa que nadie ejecuta
+D 0x1339 0x133F trozo_sin_usar_1339 Trozo sin usar 1339
+D 0x1345 0x1354 trozo_sin_usar_1345 Trozo sin usar 1345
+D 0x140E 0x1686 letras Las cifras y el alfabeto, ocho bytes cada una
+D 0x1695 0x1716 semilla_del_azar Semilla del azar
+D 0x174C 0x1758 teclado_leido Nueve filas y dos joysticks
+D 0x179D 0x179E suelto_179D Suelto 179D
+D 0x17A3 0x17A5 tecla_encontrada_en Tecla encontrada en
+D 0x17A5 0x1800 letra_de_cada_tecla Letra de cada tecla
+D 0x1800 0x1811 resto_1800 Resto 1800
+D 0x1860 0x1864 cuentas_del_recuadro Cuentas del recuadro
+D 0x1914 0x191D trozo_sin_usar_1914 Trozo sin usar 1914
+D 0x191D 0x192D datos_del_recuadro Datos del recuadro
+D 0x192D 0x1935 casilla_guardada Casilla guardada
+D 0x1935 0x19B1 color_guardado Y un trozo de programa que nadie ejecuta
+D 0x19C5 0x1A05 letrero_de_otro_juego "PARA EL CASETE, ZONA 0": es de otro juego de Topo, y nadie lo ensenia
+D 0x1A8A 0x1A8C espera_del_menu Espera del menu
+D 0x1B14 0x1B6B textos_de_los_creditos Textos de los creditos
+D 0x1B81 0x1B85 pila_del_lector Pila del lector
+D 0x1BEC 0x1BF0 lista_de_mandos Lista de mandos
+D 0x1BF0 0x1CEA lista_de_lo_que_se_corre Y los textos de las dos listas, con los mandos de un Spectrum
+D 0x1CEA 0x1D27 textos_del_menu Textos del menu
+D 0x1DEA 0x1E7E todo_en_rojo Los colores del dibujo que no se corre
+D 0x1E7E 0x1EE4 textos_de_las_teclas Textos de las teclas
+D 0x1F9E 0x1FCA trozo_sin_usar_1F9E Trozo sin usar 1F9E
+D 0x1FD1 0x1FF8 teclas_con_nombre Espacio, SHIFT, ENTER, como en un Spectrum; nadie las ensenia
+D 0x2051 0x2099 teclas_que_valen Con el bit 7, ya usada
+D 0x2099 0x209F donde_se_apunta_la_tecla Donde se apunta la tecla
+D 0x20C3 0x20CB valores_del_vdp Del 0 al 7
+D 0x215E 0x2170 trozo_sin_usar_215E Trozo sin usar 215E
+D 0x217E 0x218F trozo_sin_usar_217E Trozo sin usar 217E
+D 0x21A8 0x21B5 trozo_sin_usar_21A8 Trozo sin usar 21A8
+D 0x21BE 0x2200 trozo_sin_usar_21BE Trozo sin usar 21BE
+D 0x2200 0x2280 colores_del_spectrum El byte de color del MSX
+D 0x246D 0x246E ficha_que_se_pinta Ficha que se pinta
+D 0x249D 0x24AB trozo_sin_usar_249D Trozo sin usar 249D
+D 0x24AB 0x24B6 fichas_elegidas Fichas elegidas
+D 0x24B6 0x24D6 sitios_de_las_fichas Dibujo, columna y fila
+D 0x24D6 0x24E6 bordes_de_las_fichas Bordes de las fichas
+D 0x24E6 0x29FE textos_de_las_fichas Textos de las fichas
+D 0x29FE 0x2A36 colores_de_ficha_normal Colores de ficha normal
+D 0x2A36 0x2A6E colores_de_ficha_usada Colores de ficha usada
+D 0x2A6E 0x2AA6 colores_de_ficha_elegida Colores de ficha elegida
+D 0x2AA6 0x2AD9 texto_de_elegir Texto de elegir
+D 0x2C6A 0x2C72 estado_del_teclado_de_nombres Estado del teclado de nombres
+D 0x2C93 0x2C95 nombre_que_se_escribe Nombre que se escribe
+D 0x2CBB 0x2CBC corredor_que_se_mira Corredor que se mira
+D 0x2CBC 0x2D0C textos_de_la_ficha Textos de la ficha
+D 0x2D0C 0x2D11 edad_en_letras Edad en letras
+D 0x2D11 0x2D14 peso_en_letras Peso en letras
+D 0x2D14 0x2D20 letrero_del_nombre Letrero del nombre
+D 0x2D20 0x2D44 datos_de_los_corredores Cuatro bytes: numero, edad y peso
+D 0x2ED1 0x2ED8 cuentas_del_informe Cuentas del informe
+D 0x2EE6 0x2EEE nota_segun_el_puesto De 99 a 30
+D 0x2EEE 0x2EF6 puntos_de_la_contrarreloj Puntos de la contrarreloj
+D 0x2EF6 0x2EFE puntos_del_llano Puntos del llano
+D 0x2EFE 0x2F06 puntos_de_la_subida Puntos de la subida
+D 0x2F06 0x2F0E puntos_de_la_final Puntos de la final
+D 0x2F0E 0x2FEE textos_del_informe Textos del informe
+D 0x3035 0x3037 etapa_que_se_reparte Etapa que se reparte
+D 0x3063 0x30AF textos_de_tu_nombre Textos de tu nombre
+D 0x30AF 0x4000 dibujos_del_menu Las ocho caras y los cuatro cuadros de las etapas
+D 0x4000 0x43FF mas_dibujos_del_menu Mas dibujos del menu
+D 0x43FF 0x49AF letrero_de_tour_91 Sus puntos
+D 0x49AF 0x4A65 colores_del_letrero Colores del letrero
+D 0x4A6B 0x4A6C suelto_4A6B Suelto 4A6B
+D 0x4E87 0x4F47 periodos El periodo del PSG para cada nota, 96
+D 0x4F47 0x4F63 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x4F63 0x5011 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x5011 0x507A instrumentos Siete de 15 bytes
+D 0x507A 0x5086 instrumentos_de_ruido Dos de seis
+D 0x5086 0x5588 frases_de_la_musica La lista, y las frases
+D 0x5588 0x55AB partitura_de_la_voz_1 Partitura de la voz 1
+D 0x55AB 0x5642 partitura_de_la_voz_2 Partitura de la voz 2
+D 0x5642 0x5659 partitura_de_la_voz_3 Partitura de la voz 3
+D 0x56A9 0x56AE registro_1_y_un_resto Registro 1 y un resto
+D 0x56CD 0x56E0 resto_56CD Resto 56CD

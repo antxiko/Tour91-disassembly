@@ -1,0 +1,122 @@
+0000 la general, en vivo
+004c los tiempos de llegada
+03d1 la general, en vivo
+1000 si se juega con joystick
+1001 que se corre
+1002 las teclas elegidas
+100c la tecla de la pausa
+1021 los nombres
+1061 tu nombre
+1069 los puestos en el llano
+1249 el registro 1
+124a el color del borde
+17df la semilla del azar
+1a9a si has chocado
+1b79 las centesimas en letras
+1b7a si corren los relojes
+1b7b el reloj del mejor
+1b85 tu reloj
+1bd3 si se ha quitado la musica
+1bd4 si se ha callado la musica
+1c8b la pila del lector
+1e46 hacia donde giras
+1e47 el rumbo de antes
+1e48 la pedalada
+1e49 el rumbo
+1e4a la velocidad
+1e4d los mandos
+1f4e si cada ficha esta elegida
+204e la segunda rueda
+20be por donde te has salido
+20bf el rebote
+20c0 si se ha frenado ya
+26ca el parpadeo de los puntos
+26d9 la primera casilla que se mira
+26fc la vuelta que se salta
+26fd si en esta vuelta no se avanza
+2726 lo que se espera en la meta
+2782 la columna del borde de arriba
+2783 la columna del recuadro
+2784 la columna del borde de abajo
+2785 la columna del recuadro
+283f el color del recuadro
+2840 el dibujo del recuadro
+2841 el tamanio del recuadro
+2842 lo que queda por abrir
+2844 el alto en puntos
+2845 el sitio del recuadro
+2846 la fila del recuadro
+284f la casilla guardada
+2857 el color guardado
+285f el primer bloque
+2b50 la fraccion de la columna
+2b51 la columna
+2b52 la columna, byte alto
+2b53 la fraccion de la linea
+2b54 la linea: lo que falta para la meta
+2b55 la linea, byte alto
+2b56 el rincon de la vista
+2b58 la columna de antes
+2b5a la linea de antes
+2b9e si la vista esta lista
+2caa cuantas casillas se suben
+2d72 las filas que se ven
+2d73 lo que se salta de la figura
+2d75 lo que se salta por abajo
+2d77 lo que se salta de los colores
+2d79 cuantos corredores hay apuntados
+2eb1 cuantos adornos hay apuntados
+3070 la linea que se rellena
+327e el puesto que se escribe
+327f un dato que nadie lee
+3280 si ya se ha puesto tu nombre
+3281 si has quedado fuera
+3478 la general de antes
+3488 tu general de antes
+351d la lista del parcial
+374f lo que se espera
+3a42 si la musica estaba quitada
+3ad1 si se esta en el limite
+3ad2 cuantos sitios hay guardados
+3ad3 cada cuanto se guarda
+3ad4 la ultima columna buena
+3ad6 la ultima linea buena
+3ad8 el ultimo sitio guardado
+3b24 tu puesto de antes
+3b25 tu puesto
+3b6e la lista de puestos
+3c1d las pasadas de ordenar
+3c1e las parejas miradas
+3c21 cuantos hay que ordenar
+3c88 lo que le queda al mensaje
+3c89 si el mensaje ya esta puesto
+3c8a lo que manda el mensaje
+3c8b el mensaje
+3e1a si hay un conocido cerca
+3e1b quien es
+3e1c su nombre
+3fe2 donde se apunta el tiempo
+3fe4 tu tiempo de llegada
+3fec los tiempos de llegada
+411a los rivales
+411c la linea del primer rival
+52a5 donde estan los puntos del adorno
+52a7 donde estan los colores del adorno
+80fb que voz es
+80fc el tempo
+80fd la copia de los registros del PSG
+8103 el periodo del ruido
+8104 la mezcla de los canales
+8105 la copia de los volumenes
+8108 las fichas de las voces
+8192 las cuentas del ruido
+819c que envolventes se repiten
+819d el ruido de base
+819e lo que suma su envolvente
+819f que voz lleva el ruido
+81a0 donde vuelve cada frase
+81a6 el transporte de cada voz
+9ebe los colores de la vista
+9f21 los colores de la vista
+a300 los puntos de la vista
+bb00 la tabla de bytes del reves

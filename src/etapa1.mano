@@ -1,0 +1,577 @@
+# Tour 91, etapa1: lo escrito a mano y lo que hereda de los otros listados (work/notas.txt, work/zonas.txt y work/gen.py)
+L 0x1200 entrada Lo que llama el lector
+L 0x1203 entrada_de_los_textos La usa el lector para sus letreros
+L 0x1207 interrupcion Musica, relojes, pedales y, si la vista esta lista, a la pantalla
+L 0x1230 acaba_la_interrupcion Acaba la interrupcion
+L 0x1248 no_era_del_vdp No era del vdp
+L 0x124E color_del_borde_del_spectrum Color del borde del spectrum
+L 0x1251 valor_al_registro_7 El color del borde
+L 0x1258 ensenia_si_toca Si la vista nueva esta lista, a la pantalla
+L 0x1267 vista_sin_acabar Vista sin acabar
+L 0x1268 linea_de_debajo HL, en la VRAM con las casillas por columnas
+L 0x1276 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x128F sitio_en_la_vista De la linea B y la columna C a su byte en la copia de la memoria, de 28 bytes por linea
+L 0x12AF sitio_en_los_colores De la linea B y la columna C a su color en la copia
+L 0x12D7 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x12D9 una_casilla_del_dibujo Una casilla del dibujo
+L 0x12FE dibujo_de_un_color B y C, el sitio; D y E, el tamano
+L 0x1309 una_linea_del_dibujo Una linea del dibujo
+L 0x130D un_byte_del_dibujo Un byte del dibujo
+L 0x1323 dibujo_con_mascara Dibujo con mascara
+L 0x1332 una_fila_con_mascara Una fila con mascara
+L 0x1338 una_casilla_con_mascara Una casilla con mascara
+L 0x1363 escribe_en_grande Cifras de 8 por 16, hasta un 0xFF
+L 0x1367 cifra_siguiente Cifra siguiente
+L 0x1396 mira_el_mando Un bit por direccion: derecha, izquierda, abajo, arriba, fuego y pausa
+L 0x139F mira_el_teclado Las cinco teclas elegidas
+L 0x13A7 mira_las_cinco B parejas de fila y bit
+L 0x13B2 tecla_sin_pulsar Tecla sin pulsar
+L 0x13B5 tecla_siguiente Tecla siguiente
+L 0x13BB lee_la_tecla_de_las_granadas Va aparte, y vale con teclado y con joystick
+L 0x13C6 guarda_los_mandos Guarda los mandos
+L 0x13C8 mira_una_tecla IX, su fila y su bit
+L 0x13D3 lee_el_joystick Lee el joystick
+L 0x13F0 joystick_abajo Joystick abajo
+L 0x13F5 joystick_izquierda Joystick izquierda
+L 0x13FA joystick_derecha Joystick derecha
+L 0x13FF joystick_disparo Joystick disparo
+L 0x1404 junta_la_pausa Junta la pausa
+L 0x1407 espera_que_suelten Todas
+L 0x140D espera_que_suelten_2 Todas
+L 0x1413 una_fila_del_teclado La fila A, entera
+L 0x1422 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x1424 mira_una_fila_de_teclas Mira una fila de teclas
+L 0x1437 pantalla_de_un_color Borra los puntos y pone el color A
+L 0x1454 quita_los_sprites Para el VDP en el primero que toque
+L 0x145A al_azar Con el registro R
+L 0x146C letra_a_la_vram Letra a la vram
+L 0x148F escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1497 letra_siguiente Letra siguiente
+L 0x14B6 mira_si_acaba_el_texto Mira si acaba el texto
+L 0x14BD escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x14F6 pausa Con el espacio, vuelve a empezar la etapa
+L 0x1576 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x1587 pon_los_registros Los ocho del VDP
+L 0x158E un_registro Un registro
+L 0x15A2 borra_los_puntos Los 16 KB
+L 0x15AC llena_los_colores Todos con el valor de B
+L 0x15B2 llena_de_un_valor Llena de un valor
+L 0x15B7 un_byte_igual Un byte igual
+L 0x15BF casillas_por_columnas La casilla de debajo es la siguiente: asi una columna se sube de corrido
+L 0x15C9 un_tercio_de_casillas Un tercio de casillas
+L 0x15CA una_fila_de_casillas Una fila de casillas
+L 0x15D8 enciende_la_pantalla Enciende la pantalla
+L 0x15E3 llena_la_vram BC bytes con el valor de A
+L 0x15E8 un_byte_mas Un byte mas
+L 0x15F3 un_byte_a_vram A, en HL
+L 0x15FD copia_a_vram BC bytes de HL a DE
+L 0x1605 otra_vez_el_mismo Otra vez el mismo
+L 0x160B un_byte_de_la_vram El de HL
+L 0x1615 copia_a_vram_2 BC bytes de HL a DE
+L 0x161B copia_otro_byte Copia otro byte
+L 0x1627 copia_b_bytes Copia b bytes
+L 0x162D copia_uno Copia uno
+L 0x1647 lee_b_bytes Lee b bytes
+L 0x164D lee_uno Lee uno
+L 0x1666 apunta_para_escribir HL, la direccion de la VRAM
+L 0x1674 apunta_para_leer HL, la direccion de la VRAM
+L 0x168C color_del_msx El color del Spectrum que hay en A, traducido
+L 0x1784 numero_en_cifras A, en centenas, decenas y unidades
+L 0x1786 quita_centenas Quita centenas
+L 0x178F quita_decenas Quita decenas
+L 0x179C al_azar_2 Con el registro R
+L 0x17AD los_dos_relojes El tuyo y el del mejor
+L 0x17C9 un_reloj Cincuenta cuadros, un segundo; las cifras son letras
+L 0x17E1 un_segundo_mas Un segundo mas
+L 0x181D minutos_y_segundos_escritos Minutos y segundos escritos
+L 0x1826 centesimas Cincuenta cuadros por segundo: van de dos en dos
+L 0x182D quita_decenas_de_centesima Quita decenas de centesima
+L 0x1A90 empieza Guarda los registros y prepara la pantalla
+L 0x1AB1 empieza_la_carrera Presentacion, relojes a cero y a correr
+L 0x1ADE vuelta_de_la_carrera Los mandos; con la sexta tecla, la pausa
+L 0x1AE7 mueve_y_pinta Lo que se hace en cada vuelta
+L 0x1B0B prepara_la_carrera Sitio, velocidad y rivales
+L 0x1B4C tiempos_de_los_rivales Se echan a suertes antes de salir: un puesto detras de otro
+L 0x1B75 un_puesto Un puesto
+L 0x1BA7 un_tiempo_al_azar Un tiempo al azar
+L 0x1BBC guarda_parcial_y_final Guarda parcial y final
+L 0x1C4A ensenia_el_mejor_tiempo Ensenia el mejor tiempo
+L 0x1C77 nombre_del_mejor Nombre del mejor
+L 0x1CA7 quita_las_marcas_del_publico Quita las marcas del publico
+L 0x1CB0 una_marca_menos Una marca menos
+L 0x1CB9 mueve_al_corredor Avanza segun la velocidad y pedalea
+L 0x1CD3 avanza Avanza
+L 0x1CE3 suma_la_velocidad Suma la velocidad
+L 0x1D1A que_dibujo_toca El pedaleo, segun la velocidad
+L 0x1D24 mira_si_cambia_de_marcha Mira si cambia de marcha
+L 0x1D41 cambia_a_menos Cambia a menos
+L 0x1D49 postura_igual Postura igual
+L 0x1D4D pedalada_siguiente Pedalada siguiente
+L 0x1D5E vuelta_siguiente Vuelta siguiente
+L 0x1D6D empieza_otra_postura Empieza otra postura
+L 0x1D7C cambio_de_postura Cambio de postura
+L 0x1D9C lee_el_dibujo Con Z si no hay
+L 0x1EB2 preparado El letrero de antes de salir
+L 0x1ED9 espera_tres_segundos Espera tres segundos
+L 0x1F05 esta_a_la_vista Con acarreo si no se ve
+L 0x1F0B esta_a_la_vista_en_de Esta a la vista en de
+L 0x1F43 pinta_el_plano_de_abajo Donde va cada uno en el recorrido
+L 0x1FBE un_punto_en_el_plano Un punto en el plano
+L 0x1FF4 una_linea_del_punto Una linea del punto
+L 0x2007 sube_el_plano Sube el plano
+L 0x200E una_columna_del_plano Una columna del plano
+L 0x21AF mira_la_meta Al llegar para los relojes y espera
+L 0x21CA espera_en_la_meta Espera en la meta
+L 0x21D4 espera_que_suelte Espera que suelte
+L 0x21E2 pinta_los_marcadores Pinta los marcadores
+L 0x2377 pinta_un_recuadro Se abre desde el centro; L, el color; B y C, el sitio; D y E, el tamano
+L 0x23A2 ensancha_el_recuadro Ensancha el recuadro
+L 0x23B0 una_columna_del_recuadro Una columna del recuadro
+L 0x23CA pinta_los_dos_bordes Pinta los dos bordes
+L 0x23DC sube_y_baja_el_borde Sube y baja el borde
+L 0x2447 lee_una_casilla Lee una casilla
+L 0x2460 escribe_una_casilla Escribe una casilla
+L 0x2479 pausa_quitada Aqui iria una pausa: solo vuelve
+L 0x24B1 monta_la_vista El fondo va a la mitad de velocidad que lo de delante
+L 0x24C2 monta_lo_de_delante Monta lo de delante
+L 0x2536 bloques_enteros Bloques enteros
+L 0x2547 monta_el_fondo Monta el fondo
+L 0x256E fila_del_fondo Fila del fondo
+L 0x25D8 filas_que_se_ven Filas que se ven
+L 0x25E0 columnas_que_se_ven Columnas que se ven
+L 0x261B columna_cortada Las de los bordes, a trozos
+L 0x274D busca_un_bloque HL, sus puntos; IX, como se pinta
+L 0x276E bloque_del_derecho Bloque del derecho
+L 0x2790 pinta_bloques_enteros Pinta bloques enteros
+L 0x2797 un_bloque Un bloque
+L 0x2803 un_bloque_del_derecho Un bloque del derecho
+L 0x2841 bloque_siguiente Bloque siguiente
+L 0x285F direcciones_de_las_lineas Direcciones de las lineas
+L 0x2867 una_direccion Una direccion
+L 0x2888 tercio_siguiente Tercio siguiente
+L 0x288B pinta_y_ensenia Las figuras, y espera a que la interrupcion lo suba
+L 0x2896 espera_a_que_se_vea Espera a que se vea
+L 0x289E sube_la_vista Puntos, y los colores que hayan cambiado
+L 0x28F3 una_columna_de_casillas Una columna de casillas
+L 0x2900 ocho_lineas Ocho lineas
+L 0x292E cambia_el_color Cambia el color
+L 0x2939 una_linea_de_color Una linea de color
+L 0x296C casilla_de_la_derecha Casilla de la derecha
+L 0x2983 mira_si_cambia_el_color Mira si cambia el color
+L 0x2985 mira_el_color_de_una_linea Mira el color de una linea
+L 0x29A7 color_distinto Color distinto
+L 0x29AB apunta_un_corredor Apunta un corredor
+L 0x29DC pinta_las_figuras Las que se han ido apuntando
+L 0x29E7 una_figura Una figura
+L 0x2A05 otra_figura Otra figura
+L 0x2A60 busca_la_figura Busca la figura
+L 0x2A77 pinta_una_figura Pinta una figura
+L 0x2A8D linea_de_la_figura Linea de la figura
+L 0x2ABA pinta_una_figura_con_color Pinta una figura con color
+L 0x2ADA color_de_una_fila Color de una fila
+L 0x2ADF segundo_color Segundo color
+L 0x2AE6 tercer_color Tercer color
+L 0x2AED cuarto_color Cuarto color
+L 0x2AF4 fila_de_color_siguiente Fila de color siguiente
+L 0x2B03 apunta_uno_del_publico Apunta uno del publico
+L 0x2B1B pinta_al_publico Pinta al publico
+L 0x2B26 uno_del_publico Uno del publico
+L 0x2B4A otro_del_publico Otro del publico
+L 0x2C1D clasificacion Clasificacion
+L 0x2C29 lineas_de_la_etapa Lineas de la etapa
+L 0x2C36 una_linea_mas_si_no_entras Si vas mas atras del sexto, sales aparte
+L 0x2C3C una_linea_de_la_etapa Una linea de la etapa
+L 0x2C78 prepara_la_clasificacion Prepara la clasificacion
+L 0x2C85 un_clasificado Un clasificado
+L 0x2CD6 clasificacion_preparada Clasificacion preparada
+L 0x2CD7 tiempo_de_un_clasificado El primero, su tiempo; los demas, la diferencia
+L 0x2D18 mismo_tiempo Mismo tiempo
+L 0x2D37 diferencia Diferencia
+L 0x2D4B decenas_de_la_diferencia Decenas de la diferencia
+L 0x2D56 unidades_de_la_diferencia Unidades de la diferencia
+L 0x2D83 nombre_de_un_clasificado Nombre de un clasificado
+L 0x2D9E copia_el_nombre Copia el nombre
+L 0x2DA4 nombre_de_un_rival El que elegiste, por su puesto
+L 0x2DB7 tiempos_de_los_que_se_ven Los tres de la pista, con lo que han hecho de verdad
+L 0x2DD8 mira_al_tercero Mira al tercero
+L 0x2DED ordena_y_busca_tu_puesto Ordena y busca tu puesto
+L 0x2DF8 segundos_a_minutos Segundos a minutos
+L 0x2DFD quita_minutos Quita minutos
+L 0x2E07 minutos_en_letras Minutos en letras
+L 0x2E12 segundos_en_letras Segundos en letras
+L 0x2FC3 pantalla_del_resultado Entrenando, repetir o dejarlo; en el Tour, seguir
+L 0x2FF6 repetir_o_dejarlo Repetir o dejarlo
+L 0x3025 resultado_en_el_tour Resultado en el tour
+L 0x3028 ensenia_la_etapa Ensenia la etapa
+L 0x3031 espera_en_la_etapa Espera en la etapa
+L 0x3057 mira_si_se_pulsa_algo Mira si se pulsa algo
+L 0x305F ensenia_la_general Ensenia la general
+L 0x3068 espera_en_la_general Espera en la general
+L 0x308E mira_si_se_pulsa_algo_2 Mira si se pulsa algo 2
+L 0x309A textos_de_la_etapa Textos de la etapa
+L 0x30C4 no_has_entrado No has entrado
+L 0x30CB textos_de_la_general Textos de la general
+L 0x3175 presentacion_de_la_etapa Los favoritos y lo que hay que hacer
+L 0x3187 anima_la_presentacion Anima la presentacion
+L 0x3190 espera_en_la_presentacion Espera en la presentacion
+L 0x31A5 recuadros_de_la_presentacion Recuadros de la presentacion
+L 0x31DF los_dos_ciclistas Los dos ciclistas
+L 0x320D un_ciclista_de_la_presentacion Un ciclista de la presentacion
+L 0x3231 nombres_de_los_favoritos Los tres primeros
+L 0x3249 un_favorito Un favorito
+L 0x32EC suma_a_la_general Suma a la general
+L 0x32F2 un_corredor_de_la_general Un corredor de la general
+L 0x3310 otro_corredor_de_la_general Otro corredor de la general
+L 0x3334 pasa_la_general_a_la_lista Pasa la general a la lista
+L 0x333C uno_a_la_lista Uno a la lista
+L 0x3377 textos_de_los_nueve Textos de los nueve
+L 0x337F una_linea_de_la_general Una linea de la general
+L 0x33AF nombre_y_tiempo Nombre y tiempo
+L 0x3427 sale_de_la_etapa Devuelve los registros y vuelve al lector
+L 0x3446 mira_los_puestos Mira los puestos
+L 0x345E en_que_tramo_se_esta Antes del parcial, entre los dos, o al final
+L 0x3479 antes_de_la_meta Antes de la meta
+L 0x348E en_la_meta En la meta
+L 0x34A1 apunta_tu_tiempo Apunta tu tiempo
+L 0x34B7 tramo_sin_marcas Tramo sin marcas
+L 0x34BA ordena_la_lista_del_tramo Ordena la lista del tramo
+L 0x34BE ordena_nueve Ordena nueve
+L 0x34C3 ordena_los_tiempos Por burbuja: cuatro bytes por corredor
+L 0x34D9 una_pasada Una pasada
+L 0x34ED compara_dos Compara dos
+L 0x3501 otra_pareja Otra pareja
+L 0x3520 cambia_dos Cambia dos
+L 0x3528 cambia_un_byte Cambia un byte
+L 0x3535 busca_tu_puesto Busca tu puesto
+L 0x353E busca_en_el_tramo Busca en el tramo
+L 0x3541 busca_un_corredor C, cual; A, su puesto
+L 0x3546 mira_uno Mira uno
+L 0x354D puesto_encontrado Puesto encontrado
+L 0x3551 locutor El mensaje de abajo: manda el mas importante
+L 0x3575 cuenta_del_mensaje Cuenta del mensaje
+L 0x358D ensenia_el_mensaje Ensenia el mensaje
+L 0x35A2 mensaje_ya_puesto Mensaje ya puesto
+L 0x35A8 no_repite_el_mensaje No repite el mensaje
+L 0x35B6 mensaje_repetido Mensaje repetido
+L 0x38F2 elige_el_mensaje Segun el tramo
+L 0x394B sin_mensaje Sin mensaje
+L 0x394D has_cambiado_de_puesto Has cambiado de puesto
+L 0x3953 dice_tu_puesto Dice tu puesto
+L 0x3977 dice_como_vas Dice como vas
+L 0x397B mensaje_del_parcial Mensaje del parcial
+L 0x398F puesto_en_el_parcial Puesto en el parcial
+L 0x39B4 dice_como_vas_2 Dice como vas 2
+L 0x39B8 mensajes_despues_del_parcial Mensajes despues del parcial
+L 0x3A00 sin_mensaje_2 Sin mensaje 2
+L 0x3A02 has_cambiado_de_puesto_2 Has cambiado de puesto 2
+L 0x3A08 cerca_de_la_meta Cerca de la meta
+L 0x3A28 dice_la_diferencia Dice la diferencia
+L 0x3A4C si_vas_el_ultimo Si vas el ultimo
+L 0x3A5F si_vas_por_medio Si vas por medio
+L 0x3A7F dice_a_cuanto_vas Dice a cuanto vas
+L 0x3A9F dice_como_vas_3 Dice como vas 3
+L 0x3AA3 mensaje_de_la_meta Mensaje de la meta
+L 0x3ACE has_ganado Has ganado
+L 0x3AD6 mensaje_puesto Mensaje puesto
+L 0x3AD7 nada_que_hacer Un ret
+L 0x3AD8 texto_de_tu_puesto Texto de tu puesto
+L 0x3ADB texto_de_un_puesto Texto de un puesto
+L 0x3AEB mensaje_de_la_velocidad Muy lento, bien, muy rapido...
+L 0x3B09 mensaje_de_poca_prisa Mensaje de poca prisa
+L 0x3B0E velocidad_normal Velocidad normal
+L 0x3B10 mensajes_de_los_rivales Adelantas a alguien, o te adelantan
+L 0x3B47 mira_al_que_te_sigue Mira al que te sigue
+L 0x3B80 uno_ha_llegado_a_la_meta Uno ha llegado a la meta
+L 0x3B9A uno_pasa_por_el_parcial Uno pasa por el parcial
+L 0x3BBE puesto_del_que_pasa Puesto del que pasa
+L 0x3BD8 sin_mensaje_de_rivales Sin mensaje de rivales
+L 0x3BDC busca_un_favorito_cerca Busca un favorito cerca
+L 0x3BED mira_un_puesto Mira un puesto
+L 0x3BFF otro_puesto Otro puesto
+L 0x3C08 favorito_encontrado Favorito encontrado
+L 0x3C30 escribe_el_mensaje Escribe el mensaje
+L 0x3C44 letra_del_mensaje Letra del mensaje
+L 0x3C61 mira_si_acaba_el_mensaje Mira si acaba el mensaje
+L 0x3C68 pedalea Izquierda y derecha, por turnos: cambiar a tiempo suma uno
+L 0x3CA2 pedalada_dada Pedalada dada
+L 0x3CA7 sin_pedalear Cuenta los cuadros con el mismo pedal; si son muchos, se pierde uno
+L 0x3CC5 pierde_velocidad Pierde velocidad
+L 0x3CFA pinta_la_velocidad La mitad de la cuenta
+L 0x3D22 mueve_a_los_tres_de_la_pista Mueve a los tres de la pista
+L 0x3D30 uno_de_la_pista Uno de la pista
+L 0x3D63 su_velocidad Su velocidad
+L 0x3D6F avanza_el_de_la_pista Avanza el de la pista
+L 0x3D80 suma_su_velocidad Suma su velocidad
+L 0x3DB9 mira_si_pasa_por_un_control Mira si pasa por un control
+L 0x3DDF apunta_su_tiempo Apunta su tiempo
+L 0x3DF5 dibuja_al_de_la_pista Dibuja al de la pista
+L 0x3DFC ya_ha_llegado Ya ha llegado
+L 0x3E20 otro_de_la_pista Otro de la pista
+L 0x3E3A reordena_el_parcial Reordena el parcial
+L 0x3E50 mejor_que_no_eres_tu Mejor que no eres tu
+L 0x3E53 nadie_ha_pasado Nadie ha pasado
+L 0x3E56 apunta_sus_dos_figuras La de delante y la de detras
+L 0x3E90 la_otra_mitad La otra mitad
+L 0x3ECA no_se_ve No se ve
+L 0x7518 mueve_al_publico Doscientos uno, repartidos por el recorrido
+L 0x751E uno_del_recorrido Uno del recorrido
+L 0x754B dibujalo Dibujalo
+L 0x755F siguiente_del_recorrido Siguiente del recorrido
+L 0x756A anima_a_uno_del_publico Anima a uno del publico
+L 0x75B3 apuntalo Apuntalo
+L 0x75BA segun_por_donde_vaya Segun por donde vaya
+L 0x75C9 otro_gesto Otro gesto
+L 0x75CE salta_o_aplaude Salta o aplaude
+L 0x75E4 gesto_distinto Gesto distinto
+L 0x75E5 deja_el_gesto Deja el gesto
+L 0x75EA uno_que_a_veces_cambia Uno que a veces cambia
+L 0x75F7 y_vuelve Y vuelve
+L 0x994C arranca_la_musica Arranca la musica
+L 0x9959 toca_si_no_se_ha_quitado Toca si no se ha quitado
+L 0x9963 calla_la_musica Calla la musica
+L 0x9971 quita_o_pon_la_musica Con la V
+L 0x9979 espera_que_suelte_la_v Espera que suelte la v
+L 0x9992 pon_las_tres_voces Pon las tres voces
+L 0x99A9 calla_las_tres_voces Calla las tres voces
+L 0x99BE prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x99CE borra_su_ficha Borra su ficha
+L 0x99DD toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x99EB una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x9A0A lee_la_partitura Hasta dar con una nota
+L 0x9A19 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x9A2C empieza_la_nota Empieza la nota
+L 0x9A44 deja_la_partitura Deja la partitura
+L 0x9A56 sigue_la_nota Un cuadro menos de esta nota
+L 0x9A6B paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x9A78 cuenta_de_volumen Cuenta de volumen
+L 0x9A94 otra_parte_del_volumen Otra parte del volumen
+L 0x9A99 fin_del_volumen Fin del volumen
+L 0x9AA4 empieza_el_tono Empieza el tono
+L 0x9AAC paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x9AB9 cuenta_de_tono Cuenta de tono
+L 0x9AE3 el_tono_sube El tono sube
+L 0x9AF6 guarda_la_espera_del_tono Guarda la espera del tono
+L 0x9AFF otra_parte_del_tono Otra parte del tono
+L 0x9B04 fin_del_tono Fin del tono
+L 0x9B0F saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x9B41 envolvente_del_ruido Mueve el periodo del ruido
+L 0x9B4E cuenta_del_ruido Cuenta del ruido
+L 0x9B6A otra_parte_del_ruido Otra parte del ruido
+L 0x9B6F fin_del_ruido Fin del ruido
+L 0x9B7B saca_el_ruido Saca el ruido
+L 0x9B8B arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x9B8F una_parte_del_volumen Una parte del volumen
+L 0x9BA3 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x9BA7 una_parte_del_tono Una parte del tono
+L 0x9BBB arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x9BC3 una_parte_del_ruido Una parte del ruido
+L 0x9BD7 orden_volumen El byte que sigue es el volumen
+L 0x9BE0 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x9BF5 orden_mezcla Tono, ruido o los dos
+L 0x9C00 orden_fin Calla la voz
+L 0x9C06 borra_la_voz Borra la voz
+L 0x9C25 orden_tempo Saca el tempo de una division
+L 0x9C3F orden_ruido Fija el periodo del ruido
+L 0x9C53 orden_silencio Espera sin tocar
+L 0x9C57 orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x9C66 orden_ligadura Suma varias duraciones
+L 0x9C7A orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x9C92 un_byte_del_instrumento Un byte del instrumento
+L 0x9CC3 orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x9CE5 un_byte_del_ruido Un byte del ruido
+L 0x9CFD mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x9D05 corre_los_bits_de_la_voz Corre los bits de la voz
+L 0x9D10 junta_la_mezcla Junta la mezcla
+L 0x9D1A orden_frase Salta a una frase y guarda por donde iba
+L 0x9D36 orden_fin_de_frase Vuelve a donde estaba
+L 0x9D47 orden_transporte Sube o baja las notas de esta voz
+L 0x9D51 transporte_de_esta_voz HL, donde se guarda
+L 0x9D5C multiplica HL = A por DE
+L 0x9D64 un_bit_del_producto Un bit del producto
+L 0x9D69 dobla_de Dobla de
+L 0x9D71 divide La cuenta del tempo
+L 0x9D78 un_bit_de_la_division Un bit de la division
+L 0x9D82 no_cabe No cabe
+L 0x9D8B palabra_de_una_tabla HL, y A el numero
+L 0x9D92 lee_la_palabra Lee la palabra
+L 0x9D98 calla_el_psg Nadie la llama
+L 0x9DA0 un_registro_a_cero Un registro a cero
+L 0xA57F prepara_la_interrupcion Prepara la interrupcion
+C 0x1267 aun se esta pintando: se ve la de antes
+C 0x1304 de casillas a lineas
+C 0x1305 de casillas a lineas
+C 0x1306 de casillas a lineas
+C 0x132a de casillas a lineas
+C 0x132b de casillas a lineas
+C 0x132c de casillas a lineas
+C 0x14c3 de casillas a puntos
+C 0x14c4 de casillas a puntos
+C 0x14c5 de casillas a puntos
+C 0x14ca de casillas a puntos
+C 0x14cb de casillas a puntos
+C 0x14cc de casillas a puntos
+C 0x1fd7 33 bytes por linea: treinta y dos y uno
+C 0x1fd8 33 bytes por linea: treinta y dos y uno
+C 0x1fd9 33 bytes por linea: treinta y dos y uno
+C 0x1fda 33 bytes por linea: treinta y dos y uno
+C 0x1fdb 33 bytes por linea: treinta y dos y uno
+C 0x1fe5 dieciseis bytes por cada copia corrida del punto
+C 0x1fe6 dieciseis bytes por cada copia corrida del punto
+C 0x1fe7 dieciseis bytes por cada copia corrida del punto
+C 0x1fe8 dieciseis bytes por cada copia corrida del punto
+C 0x237a de casillas a puntos
+C 0x237b de casillas a puntos
+C 0x237c de casillas a puntos
+C 0x2479 aqui habia una pausa
+C 0x2522 256 bytes por fila de bloques
+C 0x2523 256 bytes por fila de bloques
+C 0x2524 256 bytes por fila de bloques
+C 0x2525 256 bytes por fila de bloques
+C 0x2526 256 bytes por fila de bloques
+C 0x25bb 128 bytes por fila de bloques
+C 0x25bc 128 bytes por fila de bloques
+C 0x25bd 128 bytes por fila de bloques
+C 0x25be 128 bytes por fila de bloques
+C 0x25bf 128 bytes por fila de bloques
+C 0x2777 dieciseis bytes de colores por bloque
+C 0x27b6 dieciseis bytes de colores por bloque
+C 0x2a77 ocho filas de puntos por casilla
+C 0x2a78 ocho filas de puntos por casilla
+C 0x2a79 ocho filas de puntos por casilla
+C 0x2cd6 las siete lineas estan listas
+C 0x320e ocho bytes por pedalada: dos mitades
+C 0x320f ocho bytes por pedalada: dos mitades
+C 0x3210 ocho bytes por pedalada: dos mitades
+C 0x324a ocho letras por nombre
+C 0x324b ocho letras por nombre
+C 0x324c ocho letras por nombre
+C 0x338b cuatro letras mas abajo, dos lineas por corredor
+C 0x34b7 a mitad de tramo no se apunta nada
+C 0x35a2 sigue el que estaba
+C 0x3ad6 ya se dijo
+C 0x3ad7 una rutina vacia
+C 0x3c31 de casillas a puntos
+C 0x3c32 de casillas a puntos
+C 0x3c33 de casillas a puntos
+C 0x3c37 de casillas a puntos
+C 0x3c38 de casillas a puntos
+C 0x3c39 de casillas a puntos
+C 0x3e53 ninguno ha pasado por un control en esta vuelta
+C 0x9d8c dos bytes por palabra
+D 0x1206 0x1207 suelto_1206 Suelto 1206
+D 0x124C 0x124E encendida_y_borde Los registros 1 y 7
+D 0x1361 0x1363 sitio_de_la_casilla Sitio de la casilla
+D 0x138E 0x1396 trozo_sin_usar_138E Trozo sin usar 138E
+D 0x14DB 0x14F6 trozo_sin_usar_14DB Trozo sin usar 14DB
+D 0x152F 0x1576 textos_de_la_pausa Textos de la pausa
+D 0x159A 0x15A2 valores_del_vdp Del 0 al 7
+D 0x1635 0x1647 trozo_sin_usar_1635 Trozo sin usar 1635
+D 0x1655 0x1666 trozo_sin_usar_1655 Trozo sin usar 1655
+D 0x167F 0x168C trozo_sin_usar_167F Trozo sin usar 167F
+D 0x1695 0x1700 letras_y_simbolos Ocho bytes cada una
+D 0x1700 0x1784 colores_del_spectrum El byte de color del MSX
+D 0x1798 0x179C velocidad_en_letras Velocidad en letras
+D 0x17AB 0x17AD semilla_del_azar Semilla del azar
+D 0x184F 0x1852 centesimas_en_letras Centesimas en letras
+D 0x1852 0x1853 relojes_en_marcha Relojes en marcha
+D 0x1853 0x185D reloj_del_mejor Cuadros, minutos y segundos en letras, y los segundos en dos bytes
+D 0x185D 0x1980 tu_reloj Igual; y detras, las letras de la A a la Z
+D 0x1980 0x19D0 mas_letras Ocho bytes cada una
+D 0x19D0 0x1A90 cifras_grandes Dieciseis bytes cada una
+D 0x1B09 0x1B0B pila_del_lector Pila del lector
+D 0x1BFE 0x1C22 lista_del_parcial Nueve: quien es, su tiempo y un cero
+D 0x1C22 0x1C4A lista_del_final Nueve: quien es, su tiempo y un cero
+D 0x1C92 0x1C9A mejor_tiempo_en_letras Mejor tiempo en letras
+D 0x1C9A 0x1CA7 nombre_del_mejor_en_letras Nombre del mejor en letras
+D 0x1DBD 0x1DCB tu_ficha La velocidad, la postura y la pedalada
+D 0x1DCB 0x1E5B dibujo_de_cada_pedalada Dieciseis por postura; 0xFF, ninguno
+D 0x1E5B 0x1E6D las_dos_mitades_de_cada_dibujo Las dos mitades de cada dibujo
+D 0x1E6D 0x1EB1 figuras Donde esta cada una y cuantas filas tiene
+D 0x1EB1 0x1EB2 suelto_1EB1 Suelto 1EB1
+D 0x1EE1 0x1EF9 textos_de_preparado Textos de preparado
+D 0x1EF9 0x1F05 reloj_a_cero Reloj a cero
+D 0x204D 0x204F punto_que_se_pinta Punto que se pinta
+D 0x204F 0x2116 plano_de_abajo Cinco lineas de 33 bytes
+D 0x2116 0x21A6 punto_corrido Ocho copias del punto, una por columna
+D 0x21A6 0x21AF sitios_de_los_puntos Sitios de los puntos
+D 0x21E1 0x21E2 espera_en_la_meta_queda Espera en la meta queda
+D 0x224E 0x2272 textos_de_los_marcadores Textos de los marcadores
+D 0x2272 0x229A letrero_de_tiempo Letrero de tiempo
+D 0x229A 0x22D2 letrero_de_mejor_tiempo Letrero de mejor tiempo
+D 0x22D2 0x2302 letrero_de_velocidad Letrero de velocidad
+D 0x2302 0x2377 colores_de_los_marcadores Colores de los marcadores
+D 0x23C6 0x23CA cuentas_del_recuadro Cuentas del recuadro
+D 0x247A 0x2483 trozo_sin_usar_247A Trozo sin usar 247A
+D 0x2483 0x2493 datos_del_recuadro Datos del recuadro
+D 0x2493 0x249B casilla_guardada Casilla guardada
+D 0x249B 0x24A3 color_guardado Color guardado
+D 0x24A3 0x24A7 sitio_en_el_recorrido Con su fraccion; va de 0x7C0 a 0
+D 0x24A7 0x24A9 fila_de_la_vista Fila de la vista
+D 0x24A9 0x24AB rincon_de_la_vista Rincon de la vista
+D 0x24AB 0x24B1 rincon_del_fondo Rincon del fondo
+D 0x2532 0x2536 cuentas_de_la_vista Cuentas de la vista
+D 0x2544 0x2547 suelto_2544 Suelto 2544
+D 0x25F2 0x261B vuelta_de_las_filas Trozo de programa al que se salta con IY
+D 0x262D 0x2651 vuelta_de_la_columna Trozo de programa al que se salta con IY
+D 0x2651 0x26CB pinta_un_bloque_a_trozos Trozo de programa al que se salta con IX
+D 0x26CB 0x274D pinta_un_bloque_del_reves Trozo de programa al que se salta con IX
+D 0x2785 0x2790 trozo_sin_usar_2785 Trozo sin usar 2785
+D 0x289D 0x289E vista_lista Vista lista
+D 0x2A0A 0x2A0F margen_de_la_figura Margen de la figura
+D 0x2A0F 0x2A60 figuras_apuntadas Cuantas, y cuatro bytes por cada una
+D 0x2AB7 0x2ABA filas_de_la_figura Filas de la figura
+D 0x2B00 0x2B03 filas_del_color Filas del color
+D 0x2B54 0x2C1D publico_apuntado Cuantos, y cuatro bytes por cada uno
+D 0x2C76 0x2C78 linea_que_se_rellena Linea que se rellena
+D 0x2D6B 0x2D83 tiempo_en_letras Tiempo en letras
+D 0x2E1B 0x2E1F cuentas_de_la_clasificacion Cuentas de la clasificacion
+D 0x2E1F 0x2E57 tiempos_de_la_clasificacion Siete de ocho letras
+D 0x2E57 0x2E8F nombres_de_la_clasificacion Siete de ocho letras
+D 0x2E8F 0x2F68 textos_de_la_clasificacion Textos de la clasificacion
+D 0x2F68 0x2F84 texto_del_ultimo Texto del ultimo
+D 0x2F84 0x2FC3 texto_de_tu_puesto Del septimo al decimotercero
+D 0x300C 0x3025 texto_del_entrenamiento Texto del entrenamiento
+D 0x3098 0x309A espera_de_la_pantalla Espera de la pantalla
+D 0x30E5 0x3175 textos_de_repetir Textos de repetir
+D 0x31DE 0x31DF paso_de_los_ciclistas Paso de los ciclistas
+D 0x325F 0x32A1 textos_de_la_presentacion Textos de la presentacion
+D 0x32A1 0x32EC favoritos_en_letras Favoritos en letras
+D 0x33EC 0x3406 titulo_de_la_general Titulo de la general
+D 0x3406 0x3427 linea_de_la_general Linea de la general
+D 0x3443 0x3446 suelto_3443 Suelto 3443
+D 0x3459 0x345E tramo_y_puestos Tramo y puestos
+D 0x34B8 0x34BA lista_del_tramo Lista del tramo
+D 0x3532 0x3535 cuentas_de_ordenar Cuentas de ordenar
+D 0x35A3 0x35A8 mensaje_del_locutor Cuanto le queda, si esta puesto, lo que manda y cual es
+D 0x35B8 0x35BA mensaje_de_antes Mensaje de antes
+D 0x35BA 0x385A mensajes_del_locutor Fila, columna, color y texto
+D 0x385A 0x38A2 puestos_en_letras_o Primero, segundo...
+D 0x38A2 0x38EA puestos_en_letras Primer, segundo...
+D 0x38EA 0x38F2 puesto_elegido Puesto elegido
+D 0x3BDA 0x3BDC avisos_ya_dados Avisos ya dados
+D 0x3C25 0x3C30 favorito_que_esta_cerca Favorito que esta cerca
+D 0x3CD8 0x3CDC pedales El ultimo, y los cuadros desde entonces
+D 0x3CDC 0x3CE6 cuadros_por_pedalada Hay que cambiar de pedal antes de estos: nueve parado, tres a tope
+D 0x3CE6 0x3CF0 cuadros_sin_pedalear Con el mismo pedal, a los que se pierde uno
+D 0x3CF0 0x3CFA cuadros_tras_frenar Cuadros tras frenar
+D 0x3E54 0x3E56 quien_ha_pasado Quien ha pasado
+D 0x3ECC 0x3EFC rivales_de_la_pista Tres fichas de 16 bytes
+D 0x3EFC 0x4000 rivales_al_empezar Lo mismo, y por donde va cada uno: vueltas y velocidad
+D 0x4000 0x4002 mas_recorrido_de_los_rivales Mas recorrido de los rivales
+D 0x4002 0x7518 bloques_del_decorado Puntos y colores: 136 bytes cada uno
+D 0x7604 0x9210 publico Seis bytes por gesto: dibujo, alto y sitio
+D 0x9210 0x9390 fila_del_fondo_del_mapa Los edificios
+D 0x9390 0x9484 mapa_del_recorrido Que bloque va en cada sitio; con el bit 7, del reves
+D 0x9484 0x9490 carteles_que_cambian Carteles que cambian
+D 0x9490 0x994C publico_del_recorrido Doscientos uno: columna y gesto
+D 0x9990 0x9992 musica_quitada Musica quitada
+D 0x9DAD 0x9E6D periodos El periodo del PSG para cada nota, 96
+D 0x9E6D 0x9E89 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x9E89 0x9F37 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x9F37 0x9FA0 instrumentos Siete de 15 bytes
+D 0x9FA0 0x9FAC instrumentos_de_ruido Dos de seis
+D 0x9FAC 0xA4AE frases_de_la_musica La lista, y las frases
+D 0xA4AE 0xA4D1 partitura_de_la_voz_1 Partitura de la voz 1
+D 0xA4D1 0xA568 partitura_de_la_voz_2 Partitura de la voz 2
+D 0xA568 0xA57F partitura_de_la_voz_3 Partitura de la voz 3
+D 0xA595 0xA5A0 lineas_de_la_pantalla_del_spectrum Se rellenan al empezar

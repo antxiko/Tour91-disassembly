@@ -1,0 +1,61 @@
+C 0x1267 aun se esta pintando: se ve la de antes
+C 0x1304 de casillas a lineas
+C 0x1305 de casillas a lineas
+C 0x1306 de casillas a lineas
+C 0x132a de casillas a lineas
+C 0x132b de casillas a lineas
+C 0x132c de casillas a lineas
+C 0x14c3 de casillas a puntos
+C 0x14c4 de casillas a puntos
+C 0x14c5 de casillas a puntos
+C 0x14ca de casillas a puntos
+C 0x14cb de casillas a puntos
+C 0x14cc de casillas a puntos
+C 0x1fd7 33 bytes por linea: treinta y dos y uno
+C 0x1fd8 33 bytes por linea: treinta y dos y uno
+C 0x1fd9 33 bytes por linea: treinta y dos y uno
+C 0x1fda 33 bytes por linea: treinta y dos y uno
+C 0x1fdb 33 bytes por linea: treinta y dos y uno
+C 0x1fe5 dieciseis bytes por cada copia corrida del punto
+C 0x1fe6 dieciseis bytes por cada copia corrida del punto
+C 0x1fe7 dieciseis bytes por cada copia corrida del punto
+C 0x1fe8 dieciseis bytes por cada copia corrida del punto
+C 0x237a de casillas a puntos
+C 0x237b de casillas a puntos
+C 0x237c de casillas a puntos
+C 0x2479 aqui habia una pausa
+C 0x2522 256 bytes por fila de bloques
+C 0x2523 256 bytes por fila de bloques
+C 0x2524 256 bytes por fila de bloques
+C 0x2525 256 bytes por fila de bloques
+C 0x2526 256 bytes por fila de bloques
+C 0x25bb 128 bytes por fila de bloques
+C 0x25bc 128 bytes por fila de bloques
+C 0x25bd 128 bytes por fila de bloques
+C 0x25be 128 bytes por fila de bloques
+C 0x25bf 128 bytes por fila de bloques
+C 0x2777 dieciseis bytes de colores por bloque
+C 0x27b6 dieciseis bytes de colores por bloque
+C 0x2a77 ocho filas de puntos por casilla
+C 0x2a78 ocho filas de puntos por casilla
+C 0x2a79 ocho filas de puntos por casilla
+C 0x2cd6 las siete lineas estan listas
+C 0x320e ocho bytes por pedalada: dos mitades
+C 0x320f ocho bytes por pedalada: dos mitades
+C 0x3210 ocho bytes por pedalada: dos mitades
+C 0x324a ocho letras por nombre
+C 0x324b ocho letras por nombre
+C 0x324c ocho letras por nombre
+C 0x338b cuatro letras mas abajo, dos lineas por corredor
+C 0x34b7 a mitad de tramo no se apunta nada
+C 0x35a2 sigue el que estaba
+C 0x3ad6 ya se dijo
+C 0x3ad7 una rutina vacia
+C 0x3c31 de casillas a puntos
+C 0x3c32 de casillas a puntos
+C 0x3c33 de casillas a puntos
+C 0x3c37 de casillas a puntos
+C 0x3c38 de casillas a puntos
+C 0x3c39 de casillas a puntos
+C 0x3e53 ninguno ha pasado por un control en esta vuelta
+C 0x9d8c dos bytes por palabra

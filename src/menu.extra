@@ -1,0 +1,23 @@
+C 0x1276 de casillas a lineas
+C 0x1277 de casillas a lineas
+C 0x1278 de casillas a lineas
+C 0x13d2 de casillas a puntos
+C 0x13d3 de casillas a puntos
+C 0x13d4 de casillas a puntos
+C 0x13d9 de casillas a puntos
+C 0x13da de casillas a puntos
+C 0x13db de casillas a puntos
+C 0x1782 ocho teclas por fila
+C 0x1783 ocho teclas por fila
+C 0x1784 ocho teclas por fila
+C 0x1814 de casillas a puntos
+C 0x1815 de casillas a puntos
+C 0x1816 de casillas a puntos
+C 0x1913 aqui habia una pausa
+C 0x1bdc dos bytes por texto de la lista
+C 0x246c las ocho fichas estan pintadas
+C 0x2b5d otra tecla: deja la ficha
+C 0x2caf ocho letras por nombre
+C 0x2cb0 ocho letras por nombre
+C 0x2cb1 ocho letras por nombre
+C 0x4e66 dos bytes por palabra

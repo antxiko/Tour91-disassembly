@@ -1,0 +1,17 @@
+0x0000  # orden 0x8E de la partitura, tabla 4F47
+0x1200  # call del lector
+0x4CB1  # orden 0x80 de la partitura, tabla 4F47
+0x4CBA  # orden 0x83 de la partitura, tabla 4F47
+0x4CCF  # orden 0x81 de la partitura, tabla 4F47
+0x4CDA  # orden 0x8A de la partitura, tabla 4F47
+0x4CFF  # orden 0x85 de la partitura, tabla 4F47
+0x4D19  # orden 0x87 de la partitura, tabla 4F47
+0x4D2D  # orden 0x84 de la partitura, tabla 4F47
+0x4D31  # orden 0x82 de la partitura, tabla 4F47
+0x4D40  # orden 0x89 de la partitura, tabla 4F47
+0x4D54  # orden 0x86 de la partitura, tabla 4F47
+0x4D9D  # orden 0x88 de la partitura, tabla 4F47
+0x4DF4  # orden 0x8B de la partitura, tabla 4F47
+0x4E10  # orden 0x8C de la partitura, tabla 4F47
+0x4E21  # orden 0x8D de la partitura, tabla 4F47
+0x566C  # la interrupcion, puesta en 0x0038

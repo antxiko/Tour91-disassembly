@@ -1,0 +1,65 @@
+1000 si se juega con joystick
+1001 que se corre
+1002 las teclas elegidas
+100c la tecla de la pausa
+100e si hay musica
+1021 los nombres
+1069 los puestos en el llano
+1075 los puestos en la contrarreloj
+107d los puestos en la subida
+1089 los puestos en la final
+1695 la semilla del azar
+174c el teclado leido
+17a3 donde esta la tecla
+17a4 la tecla
+17a5 la letra de cada tecla
+1860 la columna del borde de arriba
+1861 la columna del recuadro
+1862 la columna del borde de abajo
+1863 la columna del recuadro
+191d el color del recuadro
+191e el dibujo del recuadro
+191f el tamanio del recuadro
+1920 lo que queda por abrir
+1922 el alto en puntos
+1923 el sitio del recuadro
+1924 la fila del recuadro
+192d la casilla guardada
+1935 el color guardado
+1a8a lo que se espera
+1b81 la pila del lector
+1b83 la pila del lector
+2099 donde se apunta la tecla
+209b la letra de la tecla
+24ab cuantos van elegidos
+24ac la ficha resaltada
+24ad la ficha de antes
+24ae si cada ficha esta elegida
+24af si cada ficha esta elegida
+24b6 los sitios de las fichas
+2c6a la ultima letra pulsada
+2c6b el letrero del nombre
+2c6d el texto del nombre
+2c6f por que letra se va
+2c70 donde va la letra
+2c93 el nombre que se escribe
+2cbb el corredor que se mira
+2ed1 donde va el puesto
+2ed3 donde van los puntos
+2ed5 los puntos de la etapa
+2ed7 la suma de los puntos
+3035 la etapa que se reparte
+4f63 que voz es
+4f64 el tempo
+4f65 la copia de los registros del PSG
+4f6b el periodo del ruido
+4f6c la mezcla de los canales
+4f6d la copia de los volumenes
+4f70 las fichas de las voces
+4ffa las cuentas del ruido
+5004 que envolventes se repiten
+5005 el ruido de base
+5006 lo que suma su envolvente
+5007 que voz lleva el ruido
+5008 donde vuelve cada frase
+500e el transporte de cada voz

@@ -1,0 +1,135 @@
+0000 la general, en vivo
+1000 si se juega con joystick
+1001 que se corre
+1002 las teclas elegidas
+100c la tecla de la pausa
+1021 los nombres
+1061 tu nombre
+1089 los puestos en el llano
+124c el registro 1
+1277 si se esta en el podio
+140f la columna de la casilla
+1453 la semilla del azar
+1b48 las centesimas en letras
+1b49 si corren los relojes
+1b4a el reloj del mejor
+1b51 tus segundos
+1b54 tu reloj
+1bd3 la pila del lector
+1c55 la lista del final
+1c56 el tiempo del primero en el final
+1ded tu ficha
+1df7 la velocidad
+1df8 si se ha llegado
+2116 el punto que se pinta
+2329 el plano de abajo
+25cf tu sitio en el plano
+2644 lo que se espera en la meta
+28da la columna del borde de arriba
+28db la columna del recuadro
+28dc la columna del borde de abajo
+28dd la columna del recuadro
+2997 el color del recuadro
+2998 el dibujo del recuadro
+2999 el tamanio del recuadro
+299a lo que queda por abrir
+299c el alto en puntos
+299d el sitio del recuadro
+299e la fila del recuadro
+29a7 la casilla guardada
+29af el color guardado
+29b7 la linea por la que vas
+29b9 la fraccion del sitio
+29ba lo que falta para la meta
+29bb lo que falta, byte alto
+29bc lo que falta, byte alto
+29bd la fila de la vista
+29bf el rincon de la vista
+29c1 el rincon del fondo
+29c2 el rincon del fondo, byte alto
+29c3 el corrimiento del fondo
+29c5 el ancho del mapa
+2a4d el primer bloque de la vista
+2a4f los colores del primer bloque
+2a5f la fila del mapa
+2a61 hasta donde llega el mapa
+2db8 si la vista esta lista
+2f76 el margen de la figura
+2f78 el margen de la izquierda
+2f7a cuantos del publico hay apuntados
+2f7b si cada ficha esta elegida
+3091 las filas de la figura
+31a8 cuanto se ha corrido el asfalto
+3202 la linea que se rellena
+341c el puesto que se escribe
+341d un dato que nadie lee
+341e si ya se ha puesto tu nombre
+341f si has quedado fuera
+361a los tiempos de la general
+362a tu general de antes
+36bf la lista del parcial
+38eb lo que se espera
+3a4a el paso de los ciclistas
+3c06 un dato que nadie lee
+3c09 tu puesto de antes
+3c0a tu puesto
+3c53 la lista del tramo
+3ccd las pasadas de ordenar
+3cce las parejas miradas
+3ccf cuantos hay que ordenar
+3d1f tu puesto en la general
+3d20 tu puesto de antes en la general
+3d21 quien es el lider
+3d22 tu tiempo total
+3d24 el tiempo del lider
+3d26 el tiempo tuyo que se ve
+3d28 el tiempo del lider que se ve
+3d7c lo que le queda al mensaje
+3d7d si el mensaje ya esta puesto
+3d7e lo que manda el mensaje
+3d7f el mensaje
+3d91 el mensaje de antes
+3ddc si hay un favorito cerca
+3ddd quien es
+3dde su nombre
+431d el lider que se ve
+4387 si se ha chocado en esta vuelta
+4653 la copia de los rivales
+47b0 el ultimo pulso del fuego
+47b1 los cuadros desde el ultimo pulso
+47b3 el fuego
+49a4 quien ha llegado
+49a5 quien ha llegado antes
+49a6 el ultimo en llegar
+49a7 su tiempo
+4a29 el rival que toca
+4a2a donde se apunta su tiempo
+4a2c donde se apunta su total
+4a2e lo que llevaba de antes
+4a30 tu tiempo de llegada
+4a38 los tiempos de llegada
+4a39 el tiempo del primero en el parcial
+4a88 la general, en vivo
+4ab0 la general de la vuelta de antes
+4ad8 los rivales
+97c6 si se ha quitado la musica
+97c7 si se ha callado la musica
+9cbf que voz es
+9cc0 el tempo
+9cc1 la copia de los registros del PSG
+9cc7 el periodo del ruido
+9cc8 la mezcla de los canales
+9cc9 la copia de los volumenes
+9ccc las fichas de las voces
+9d56 las cuentas del ruido
+9d60 que envolventes se repiten
+9d61 el ruido de base
+9d62 lo que suma su envolvente
+9d63 que voz lleva el ruido
+9d64 donde vuelve cada frase
+9d6a el transporte de cada voz
+a521 los colores de la vista
+a641 los colores de lo de delante
+a924 los puntos de la vista
+b224 los puntos de lo de delante
+bb24 la vista, por donde el asfalto

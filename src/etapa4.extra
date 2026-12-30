@@ -1,0 +1,51 @@
+C 0x1276 aun se esta pintando: se ve la de antes
+C 0x13b5 de casillas a lineas
+C 0x13b6 de casillas a lineas
+C 0x13b7 de casillas a lineas
+C 0x13db de casillas a lineas
+C 0x13dc de casillas a lineas
+C 0x13dd de casillas a lineas
+C 0x14e1 de casillas a puntos
+C 0x14e2 de casillas a puntos
+C 0x14e3 de casillas a puntos
+C 0x14e8 de casillas a puntos
+C 0x14e9 de casillas a puntos
+C 0x14ea de casillas a puntos
+C 0x14fa de casillas a puntos
+C 0x14fb de casillas a puntos
+C 0x14fc de casillas a puntos
+C 0x1500 de casillas a puntos
+C 0x1501 de casillas a puntos
+C 0x1502 de casillas a puntos
+C 0x203b dieciseis bytes por cada copia corrida del punto
+C 0x203c dieciseis bytes por cada copia corrida del punto
+C 0x203d dieciseis bytes por cada copia corrida del punto
+C 0x203e dieciseis bytes por cada copia corrida del punto
+C 0x288e de casillas a puntos
+C 0x288f de casillas a puntos
+C 0x2890 de casillas a puntos
+C 0x298d aqui habia una pausa
+C 0x2a38 256 bytes por fila de bloques
+C 0x2a39 256 bytes por fila de bloques
+C 0x2a3a 256 bytes por fila de bloques
+C 0x2a3b 256 bytes por fila de bloques
+C 0x2a3c 256 bytes por fila de bloques
+C 0x2ad6 128 bytes por fila de bloques
+C 0x2ad7 128 bytes por fila de bloques
+C 0x2ad8 128 bytes por fila de bloques
+C 0x2ad9 128 bytes por fila de bloques
+C 0x2ada 128 bytes por fila de bloques
+C 0x2c92 dieciseis bytes de colores por bloque
+C 0x2cd1 dieciseis bytes de colores por bloque
+C 0x328f las siete lineas estan listas
+C 0x3a7a ocho bytes por pedalada: dos mitades
+C 0x3a7b ocho bytes por pedalada: dos mitades
+C 0x3a7c ocho bytes por pedalada: dos mitades
+C 0x3ab6 ocho letras por nombre
+C 0x3ab7 ocho letras por nombre
+C 0x3ab8 ocho letras por nombre
+C 0x3d7b sigue el que estaba
+C 0x3e40 HL, el mensaje; A, lo que dura; C, lo que manda
+C 0x4305 nada ha cambiado: no se repinta
+C 0x4386 sin choque, o ya frenado
+C 0x9bc2 dos bytes por palabra

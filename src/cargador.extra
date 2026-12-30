@@ -1,0 +1,14 @@
+C 0x8d23 dos bits por pagina
+C 0x8d24 dos bits por pagina
+C 0x8d3f dos bits por pagina
+C 0x8d40 dos bits por pagina
+C 0x8d43 la subranura va en los bits 2 y 3
+C 0x8d44 la subranura va en los bits 2 y 3
+C 0x8d7a la subranura va en los bits 2 y 3
+C 0x8d7b la subranura va en los bits 2 y 3
+C 0x8dd8 dos bits por pagina
+C 0x8dd9 dos bits por pagina
+C 0x8ddf dos bits por pagina
+C 0x8de0 dos bits por pagina
+C 0x8e0b dos bits por pagina
+C 0x8e0c dos bits por pagina

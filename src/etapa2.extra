@@ -1,0 +1,42 @@
+C 0x1264 aun se esta pintando: se ve la de antes
+C 0x12f4 de casillas a lineas
+C 0x12f5 de casillas a lineas
+C 0x12f6 de casillas a lineas
+C 0x1473 de casillas a puntos
+C 0x1474 de casillas a puntos
+C 0x1475 de casillas a puntos
+C 0x147a de casillas a puntos
+C 0x147b de casillas a puntos
+C 0x147c de casillas a puntos
+C 0x1799 de casillas a puntos
+C 0x179a de casillas a puntos
+C 0x179b de casillas a puntos
+C 0x179f de casillas a puntos
+C 0x17a0 de casillas a puntos
+C 0x17a1 de casillas a puntos
+C 0x17df de casillas a puntos
+C 0x17e0 de casillas a puntos
+C 0x17e1 de casillas a puntos
+C 0x18de aqui habia una pausa
+C 0x1ed7 el rumbo ya esta guardado
+C 0x20fc dieciseis rumbos por cada manera de salirse
+C 0x20fd dieciseis rumbos por cada manera de salirse
+C 0x2787 cuatro bytes por sprite
+C 0x2788 cuatro bytes por sprite
+C 0x2795 cuatro bytes por sprite
+C 0x2796 cuatro bytes por sprite
+C 0x28ef los bytes de una fila de bloques
+C 0x28f0 los bytes de una fila de bloques
+C 0x28f1 los bytes de una fila de bloques
+C 0x28f2 los bytes de una fila de bloques
+C 0x28f3 los bytes de una fila de bloques
+C 0x2aab dieciseis bytes de colores por bloque
+C 0x2d5e cuatro bytes por figura apuntada
+C 0x2d5f cuatro bytes por figura apuntada
+C 0x2d60 cuatro bytes por figura apuntada
+C 0x3100 las siete lineas estan listas
+C 0x38e5 ocho letras por nombre
+C 0x38e6 ocho letras por nombre
+C 0x38e7 ocho letras por nombre
+C 0x3c61 sigue el que estaba
+C 0x7da5 dos bytes por palabra

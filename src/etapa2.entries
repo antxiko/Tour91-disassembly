@@ -1,0 +1,18 @@
+0x0000  # orden 0x8E de la partitura, tabla 7E86
+0x1200  # call del lector
+0x1203  # call del lector: escribe un texto
+0x1207  # la interrupcion, puesta en 0x0038
+0x7BF0  # orden 0x80 de la partitura, tabla 7E86
+0x7BF9  # orden 0x83 de la partitura, tabla 7E86
+0x7C0E  # orden 0x81 de la partitura, tabla 7E86
+0x7C19  # orden 0x8A de la partitura, tabla 7E86
+0x7C3E  # orden 0x85 de la partitura, tabla 7E86
+0x7C58  # orden 0x87 de la partitura, tabla 7E86
+0x7C6C  # orden 0x84 de la partitura, tabla 7E86
+0x7C70  # orden 0x82 de la partitura, tabla 7E86
+0x7C7F  # orden 0x89 de la partitura, tabla 7E86
+0x7C93  # orden 0x86 de la partitura, tabla 7E86
+0x7CDC  # orden 0x88 de la partitura, tabla 7E86
+0x7D33  # orden 0x8B de la partitura, tabla 7E86
+0x7D4F  # orden 0x8C de la partitura, tabla 7E86
+0x7D60  # orden 0x8D de la partitura, tabla 7E86

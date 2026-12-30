@@ -1,0 +1,66 @@
+# Tour 91, lector: lo escrito a mano y lo que hereda de los otros listados (work/notas.txt, work/zonas.txt y work/gen.py)
+L 0x0200 prepara_y_sigue Registros del VDP y pantalla limpia
+L 0x0216 limpia_la_pantalla Casillas, colores y puntos
+L 0x0244 enciende_la_pantalla Enciende la pantalla
+L 0x0249 registro_1 Registro 1
+L 0x024C escribe_un_registro A, el valor; C, cual
+L 0x025B apaga_la_pantalla Apaga la pantalla
+L 0x0262 pon_los_registros Los ocho del VDP
+L 0x0267 un_registro Un registro
+L 0x0271 numeros_seguidos Las casillas, en orden
+L 0x0280 un_numero Un numero
+L 0x0296 color_del_borde Color del borde
+L 0x029E llena_la_vram BC bytes con el valor de A, desde HL
+L 0x02AF un_byte_igual Un byte igual
+L 0x02C0 sube_la_pantalla_de_carga Puntos por tercios, como en el Spectrum, y colores
+L 0x02E5 sube_un_tercio Sube un tercio
+L 0x02F8 sube_una_casilla Sube una casilla
+L 0x0337 sube_los_colores Del Spectrum al MSX, con una tabla
+L 0x0379 siguiente_color Siguiente color
+L 0x04A7 lee_la_pantalla_de_carga Y se queda en la vuelta de las etapas
+L 0x04B3 menu_y_a_correr Lee el menu; luego, la etapa elegida o las cuatro seguidas
+L 0x04CB el_tour_entero Las cuatro, en orden
+L 0x04E7 lee_una_etapa_y_la_corre A, cual. Pone el letrero de que cara y que etapa se cargan
+L 0x0505 busca_en_la_cinta_y_entra Busca en la cinta y entra
+L 0x0510 un_letrero_de_carga A, cual; usa la rutina de textos de lo que haya en la memoria
+L 0x05B8 busca_una_parte A, su numero
+L 0x05BB mira_el_bloque_del_numero Un bloque de un byte: si no es el que toca, sigue con la cinta
+L 0x0604 lee_la_etapa_1 Tres bloques; si falla uno, vuelve a buscar
+L 0x0629 lee_la_etapa_2 Lee la etapa 2
+L 0x064E lee_la_etapa_3 Lee la etapa 3
+L 0x0673 lee_la_etapa_4 Lee la etapa 4
+L 0x0698 lee_la_pantalla Lee la pantalla
+L 0x06A5 lee_un_trozo A 0x8000, y de ahi a su sitio
+L 0x06C3 trozo_leido Trozo leido
+L 0x06C9 limpia_antes_de_leer Limpia antes de leer
+L 0x06F1 lee_un_bloque_con_borde Blanco mientras lee, negro al acabar
+L 0x0704 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX
+L 0x071A busca_el_tono Hace falta un tono piloto seguido
+L 0x0722 pausa_antes_del_tono Pausa antes del tono
+L 0x072E cuenta_ondas_del_tono Cuenta ondas del tono
+L 0x073D espera_la_marca_de_principio Espera la marca de principio
+L 0x0753 guarda_el_byte Guarda el byte
+L 0x075B comprueba_la_marca Comprueba la marca
+L 0x0765 siguiente_sitio Siguiente sitio
+L 0x0767 un_byte_menos Un byte menos
+L 0x076B empieza_un_byte Empieza un byte
+L 0x076D lee_un_byte Bit a bit, por lo que tarda cada onda
+L 0x0787 espera_dos_cambios Espera dos cambios
+L 0x078B espera_un_cambio Cuenta en B lo que tarda la cinta en cambiar, y pone rayas en el borde
+L 0x078D espera_corta Espera corta
+L 0x0791 mira_la_cinta Mira la cinta
+L 0x07AE acaba_de_leer Para el motor
+L 0x07CD empieza Pone una interrupcion minima en 0x0038
+L 0x07DB interrupcion_minima Lo que se copia a 0x0038
+C 0x0510 dos direcciones por letrero: que cara y que etapa
+C 0x0511 dos direcciones por letrero: que cara y que etapa
+C 0x06c3 con acarreo, bien leido
+D 0x020E 0x0216 registros_del_vdp Del 0 al 7
+D 0x028D 0x0296 trozo_sin_usar_028D Trozo sin usar 028D
+D 0x02BB 0x02C0 color_y_final Color y final
+D 0x03B5 0x0427 trozo_sin_usar_03B5 Trozo sin usar 03B5
+D 0x0427 0x04A7 colores_del_spectrum El byte de color del MSX
+D 0x0520 0x0521 si_hay_letreros Si hay letreros
+D 0x0521 0x05B8 letreros_de_carga Letreros de carga
+D 0x06C4 0x06C9 cuentas_de_la_lectura Cuentas de la lectura
+D 0x07BD 0x07CD resto_07BD Resto 07BD

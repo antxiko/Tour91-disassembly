@@ -1,0 +1,143 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0x8CA0 busca_la_ram_y_sigue Pone RAM en las paginas 0 y 1, copia el lector a 0x0200 y salta
+L 0x8CB5 pon_la_ram Pon la ram
+L 0x8CFC no_hay_ram Lo dice y arranca de nuevo
+L 0x8CFF una_letra_del_aviso Una letra del aviso
+L 0x8D0A espera_y_arranca Espera y arranca
+L 0x8D10 pausa Pausa
+L 0x8D11 vuelta_larga Vuelta larga
+L 0x8D14 vuelta_corta Vuelta corta
+L 0x8D1C ranura_de_una_pagina B, la pagina; en A, su ranura y su subranura
+L 0x8D20 corre_la_pagina Corre la pagina
+L 0x8D27 mira_si_esta_ampliada Mira si esta ampliada
+L 0x8D3C corre_la_subranura Corre la subranura
+L 0x8D43 junta_las_dos Junta las dos
+L 0x8D49 busca_ram En las cuatro ranuras; con acarreo, no hay
+L 0x8D4A prueba_una_ranura Prueba una ranura
+L 0x8D6C ranura_siguiente Ranura siguiente
+L 0x8D76 ranura_ampliada Ranura ampliada
+L 0x8D77 prueba_una_subranura Prueba una subranura
+L 0x8D98 subranura_siguiente Subranura siguiente
+L 0x8DA2 prueba_si_es_ram Cambia un byte y lo lee; dieciseis veces
+L 0x8DAA prueba_un_byte Prueba un byte
+L 0x8DB5 cambia_de_ranura A, la ranura; H, la pagina
+L 0x8DC2 cambia_la_subranura Cambia la subranura
+L 0x8DD5 separa_los_bits Separa los bits
+L 0x8DDF corre_la_mascara Corre la mascara
+L 0x8DF0 repite_la_ranura Repite la ranura
+L 0x8DFA escribe_la_subranura Escribe la subranura
+L 0x8E12 repite_la_subranura Repite la subranura
+D 0x8CEB 0x8CFC arranca_otra_ranura Trozo que nadie ejecuta
+D 0x8E2E 0x8E34 ranuras_encontradas Ranuras encontradas
+D 0x8E34 0x8E47 aviso_de_poca_memoria "Insuficiente RAM!"
+D 0x8E47 0x942B lector_mudado Lo que se copia a 0x0200: lector.asm
+C 0x8ca0 sin interrupciones mientras: pon la ram
+C 0x8ca4 pon la ram
+C 0x8ca7 lo que se copia a 0x0200
+C 0x8cb0 copia lo que se copia
+C 0x8cb5 sin interrupciones mientras: al VDP
+C 0x8cb6 al VDP
+C 0x8cba B, la pagina
+C 0x8cbd ranuras encontradas
+C 0x8cc5 en las cuatro ranuras
+C 0x8cc8 si: lo dice y arranca de nuevo
+C 0x8cd3 B, la pagina
+C 0x8cd6 ranuras encontradas
+C 0x8cde en las cuatro ranuras
+C 0x8ce1 si: lo dice y arranca de nuevo
+C 0x8cea fin de pon_la_ram
+C 0x8cfc "Insuficiente RAM!"
+C 0x8cff lee "Insuficiente RAM!"
+C 0x8d00 es 0xFF?
+C 0x8d02 si: espera y arranca
+C 0x8d07 HL al byte siguiente, para la proxima
+C 0x8d08 una letra del aviso
+C 0x8d0c pausa
+C 0x8d15 queda algo en HL?
+C 0x8d16 cero si los dos bytes de HL lo son
+C 0x8d17 no: vuelta corta
+C 0x8d19 repite desde 0x8D11, B vueltas
+C 0x8d1b fin de vuelta_corta
+C 0x8d1c las ranuras de las cuatro paginas
+C 0x8d1f guarda BC: se saca mas adelante, en otra parte
+C 0x8d21 si: mira si esta ampliada
+C 0x8d23 dos bits por pagina
+C 0x8d24 dos bits por pagina
+C 0x8d25 corre la pagina
+C 0x8d31 lee el byte que toca
+C 0x8d36 HL al byte siguiente, para la proxima
+C 0x8d37 HL al byte siguiente, para la proxima
+C 0x8d38 HL al byte siguiente, para la proxima
+C 0x8d39 HL al byte siguiente, que es el que toca
+C 0x8d3a lee el byte que toca
+C 0x8d3b saca BC, que se guardo antes de llegar aqui
+C 0x8d3d si: junta las dos
+C 0x8d3f dos bits por pagina
+C 0x8d40 dos bits por pagina
+C 0x8d41 corre la subranura
+C 0x8d43 la subranura va en los bits 2 y 3
+C 0x8d44 la subranura va en los bits 2 y 3
+C 0x8d48 fin de junta_las_dos
+C 0x8d49 A a cero, y sin acarreo
+C 0x8d56 no: ranura ampliada
+C 0x8d62 A, la ranura
+C 0x8d65 cambia un byte y lo lee
+C 0x8d68 no: ranura siguiente
+C 0x8d6a A a cero y Z
+C 0x8d6b sale con A a cero y Z de prueba_una_ranura
+C 0x8d72 si: prueba una ranura
+C 0x8d74 acarreo: ranura_siguiente dice que no
+C 0x8d75 sale con acarreo de ranura_siguiente
+C 0x8d76 A a cero, y sin acarreo
+C 0x8d7a la subranura va en los bits 2 y 3
+C 0x8d7b la subranura va en los bits 2 y 3
+C 0x8d8e A, la ranura
+C 0x8d91 cambia un byte y lo lee
+C 0x8d94 no: subranura siguiente
+C 0x8d96 A a cero y Z
+C 0x8d97 sale con A a cero y Z de prueba_una_subranura
+C 0x8d9e si: prueba una subranura
+C 0x8da0 ranura siguiente
+C 0x8da8 16 vueltas
+C 0x8daa lee el byte que toca
+C 0x8dac lo guarda donde apunta HL
+C 0x8dae sale de prueba_un_byte si no es igual
+C 0x8db0 lo guarda donde apunta HL
+C 0x8db1 HL al byte siguiente, para la proxima
+C 0x8db2 repite desde 0x8DAA, 16 vueltas
+C 0x8db4 fin de prueba_un_byte
+C 0x8db5 separa los bits
+C 0x8db8 salta: cambia la subranura
+C 0x8dbb las ranuras de las cuatro paginas
+C 0x8dbf las ranuras de las cuatro paginas
+C 0x8dc1 fin de cambia_de_ranura
+C 0x8dc2 guarda HL mientras llama a escribe_la_subranura
+C 0x8dc3 escribe la subranura
+C 0x8dc7 0 vueltas
+C 0x8dd0 lo guarda donde apunta HL
+C 0x8dd1 HL otra vez, como en 0x8DC2
+C 0x8dd3 A, la ranura
+C 0x8dd5 sin interrupciones mientras: dos bits por pagina
+C 0x8dd6 guarda A y banderas: hace falta para otra cosa (dos bits por pagina)
+C 0x8dd8 dos bits por pagina
+C 0x8dd9 dos bits por pagina
+C 0x8ddf dos bits por pagina
+C 0x8de0 dos bits por pagina
+C 0x8de2 salta: corre la mascara
+C 0x8de8 A y banderas otra vez, como en 0x8DD6
+C 0x8de9 guarda A y banderas: el bucle lo gasta
+C 0x8df2 repite desde 0x8DF0, B vueltas
+C 0x8df7 A y banderas otra vez, como en 0x8DE9
+C 0x8df8 sale sin acarreo, y con Z si A es cero
+C 0x8df9 sale con Z si A es cero, y sin acarreo de repite_la_ranura
+C 0x8dfa guarda A y banderas: hace falta para otra cosa
+C 0x8dff A y banderas otra vez: las ranuras de las cuatro paginas
+C 0x8e00 guarda A y banderas: hace falta para otra cosa (las ranuras de las cuatro paginas)
+C 0x8e02 las ranuras de las cuatro paginas
+C 0x8e08 las ranuras de las cuatro paginas
+C 0x8e0b dos bits por pagina
+C 0x8e0c dos bits por pagina
+C 0x8e15 salta: repite la subranura
+C 0x8e28 las ranuras de las cuatro paginas
+C 0x8e2a A y banderas otra vez, como en 0x8E00
+C 0x8e2d fin de repite_la_subranura

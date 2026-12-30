@@ -1,0 +1,3 @@
+0x07AE  # la mete en la pila
+0x07CD  # jp del cargador
+0x07DB  # la interrupcion, copiada a 0x0038
